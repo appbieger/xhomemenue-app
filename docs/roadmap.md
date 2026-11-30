@@ -1,0 +1,49 @@
+# Roadmap
+
+## MVP
+
+- Menu bar icon. One click opens the popover, a click outside closes it.
+- Dashboard without the header and sidebar, content only.
+- First-run setup: enter the Home Assistant address and sign in once.
+- Pick the start dashboard from a list of the existing dashboards and views.
+- Three popover sizes: small, medium, and large.
+- The session persists, no repeated sign-in.
+- Launch at login.
+- Automatic switch between internal and external address, based on a reachability check (see [Architecture](architecture.md)).
+- Built-in offline demo dashboard (see [Architecture](architecture.md)).
+- **Give feedback** menu item that opens a prefilled GitHub issue.
+
+## Stage 2
+
+- Several favorite dashboards, switchable in the popover.
+- Home network defined by Wi-Fi name and hardware address.
+- Global keyboard shortcut to open the popover.
+- Freely resizable popover.
+
+## Stage 3
+
+- One live value next to the menu bar icon, for example the outdoor temperature.
+- Dashboard in a detached floating window.
+- Several Home Assistant instances.
+
+## Screens
+
+1. **Popover:** Header with dashboard picker and buttons for reload, open in Home Assistant, and settings. The dashboard below. A footer shows the connection: local, external, or demo.
+2. **First-run setup:** App icon, one address field, **Connect and sign in**, and **Try the demo**.
+3. **Settings:** Local address, external address, home network (Wi-Fi chips with **+ Current Wi-Fi**), start dashboard, popover size, launch at login, and sign out.
+
+## Build order
+
+1. Create the Xcode project: SwiftUI app with `MenuBarExtra`, no Dock icon.
+2. Build the popover with a `WKWebView` that loads a fixed dashboard URL.
+3. Hide the header and sidebar with injected CSS.
+4. Add the settings window for address, start dashboard, and popover size.
+5. Load the dashboard list through the Home Assistant API.
+6. Persist sign-in and session, add launch at login.
+7. Add the internal/external switch and the demo dashboard.
+8. Set up sandbox and entitlements for the App Store, test with TestFlight.
+
+## Known risks
+
+- **Frontend updates:** If Home Assistant changes the structure of its frontend, the CSS that hides the header can break. Keep that CSS in one place and test it after every Home Assistant release.
+- **Local network:** macOS asks for permission to access local addresses. The app explains this dialog.
