@@ -25,7 +25,8 @@ Build only what the MVP in `docs/roadmap.md` lists. Put any extra idea in `IDEAS
 - New or changed core logic comes with unit tests. Core logic: address switching, address normalization, connection error classification, certificate trust (ADR 0012), remembered dashboard path and runtime error detection (ADR 0013), every case in `docs/sign-in-edge-cases.md`, settings, dashboard URLs, injected CSS.
 - Main flows have UI tests that run in demo mode.
 - The app's own views have snapshot tests in light and dark mode, German and English. Record new reference images only for intended UI changes and say so in the commit.
-- Run all tests before every commit. Don't commit with failing tests.
+- Until version 1.0 is live: before a commit, build and run only the unit and snapshot tests. GitHub Actions runs the UI tests after the push. Don't wait for it, but check the result before the session ends and fix failures. After 1.0: run all tests before every commit.
+- Don't commit with failing tests.
 - No fixed coverage percentage, but coverage of the core logic must not drop (see ADR 0011).
 
 ## Architecture decisions
