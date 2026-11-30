@@ -63,7 +63,7 @@ final class ScreenshotUITests: XCTestCase {
     }
 
     private func openPopover(_ app: XCUIApplication) -> XCUIElement {
-        app.menuBars.statusItems.firstMatch.click()
+        app.openPopover()
         return app.dialogs.firstMatch
     }
 }

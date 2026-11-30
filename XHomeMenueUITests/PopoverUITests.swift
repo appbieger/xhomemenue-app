@@ -10,14 +10,14 @@ final class PopoverUITests: XCTestCase {
 
     func testMenuBarIconOpensDemoDashboard() {
         launch(language: "de")
-        clickMenuBarIcon()
+        app.openPopover()
 
         XCTAssertTrue(app.webViews.staticTexts["Zuhause"].waitForExistence(timeout: 15))
     }
 
     func testDemoDashboardIsEnglishInEnglishApp() {
         launch(language: "en")
-        clickMenuBarIcon()
+        app.openPopover()
 
         XCTAssertTrue(app.webViews.staticTexts["Home"].waitForExistence(timeout: 15))
         XCTAssertFalse(app.webViews.staticTexts["Zuhause"].exists)
@@ -25,7 +25,7 @@ final class PopoverUITests: XCTestCase {
 
     func testDashboardKeepsStateWhilePopoverIsClosed() {
         launch(language: "de")
-        clickMenuBarIcon()
+        app.openPopover()
         let lamp = app.webViews.checkBoxes["Stehlampe umschalten"]
         XCTAssertTrue(lamp.waitForExistence(timeout: 15))
         let initialValue = lamp.value as? Int
@@ -34,7 +34,7 @@ final class PopoverUITests: XCTestCase {
 
         clickMenuBarIcon()
         XCTAssertTrue(lamp.waitForNonExistence(timeout: 5))
-        clickMenuBarIcon()
+        app.openPopover()
 
         XCTAssertTrue(lamp.waitForExistence(timeout: 5))
         XCTAssertNotEqual(lamp.value as? Int, initialValue)
@@ -42,7 +42,7 @@ final class PopoverUITests: XCTestCase {
 
     func testQuitButtonQuitsApp() {
         launch(language: "de")
-        clickMenuBarIcon()
+        app.openPopover()
 
         let moreMenu = app.descendants(matching: .any)["popover.more"].firstMatch
         XCTAssertTrue(moreMenu.waitForExistence(timeout: 5))
@@ -59,5 +59,16 @@ final class PopoverUITests: XCTestCase {
 
     private func clickMenuBarIcon() {
         app.menuBars.statusItems.firstMatch.click()
+    }
+}
+
+extension XCUIApplication {
+    /// Opens the popover. The CI runner sometimes drops the first click on the menu bar.
+    @MainActor
+    func openPopover() {
+        for _ in 0..<3 {
+            menuBars.statusItems.firstMatch.click()
+            if dialogs.firstMatch.waitForExistence(timeout: 5) { return }
+        }
     }
 }

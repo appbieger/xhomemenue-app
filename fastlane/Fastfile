@@ -23,7 +23,8 @@ platform :mac do
     end
     profile = File.join(Dir.tmpdir, "app.provisionprofile")
     File.binwrite(profile, ENV.fetch("PROVISIONING_PROFILE").unpack1("m"))
-    profile_uuid = install_provisioning_profile(path: profile)
+    install_provisioning_profile(path: profile)
+    profile_uuid = FastlaneCore::ProvisioningProfile.uuid(profile)
 
     version = ENV.fetch("GITHUB_REF_NAME").delete_prefix("v")
     build_mac_app(
