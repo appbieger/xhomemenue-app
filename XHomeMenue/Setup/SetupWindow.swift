@@ -18,6 +18,8 @@ final class SetupWindow {
             window.styleMask = [.titled, .closable, .miniaturizable]
             window.title = String(localized: "menuBar.title")
             window.isReleasedWhenClosed = false
+            // SwiftUI sizes the window later, but centering needs the final size.
+            window.setContentSize(window.contentViewController?.view.fittingSize ?? window.frame.size)
             window.center()
             return window
         }()

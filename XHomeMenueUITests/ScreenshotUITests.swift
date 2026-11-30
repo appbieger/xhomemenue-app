@@ -29,6 +29,7 @@ final class ScreenshotUITests: XCTestCase {
         capture("01-popover") { app in
             let popover = self.openPopover(app)
             _ = app.webViews.staticTexts[language == "de" ? "Zuhause" : "Home"].waitForExistence(timeout: 15)
+            self.waitForDrawing()
             return popover
         }
         capture("02-setup-welcome", setup)
@@ -40,16 +41,25 @@ final class ScreenshotUITests: XCTestCase {
             let popover = self.openPopover(app)
             _ = popover.waitForExistence(timeout: 5)
             app.descendants(matching: .any)["popover.dashboardPicker"].firstMatch.click()
+            self.waitForDrawing()
             return popover
         }
         capture("08-settings") { app in
             _ = self.openPopover(app).waitForExistence(timeout: 5)
             app.descendants(matching: .any)["popover.settings"].firstMatch.click()
+            _ = app.windows.firstMatch.waitForExistence(timeout: 5)
+            // Closes the popover, which would cover the settings on a small screen.
+            app.menuBars.statusItems.firstMatch.click()
             return app.windows.firstMatch
         }
         capture("09-error-unreachable", openPopover)
         capture("10-error-sign-in-expired", openPopover)
         capture("11-empty-state", openPopover)
+    }
+
+    /// The web view draws its first frame late on the CI runner.
+    private func waitForDrawing() {
+        Thread.sleep(forTimeInterval: 3)
     }
 
     private func openPopover(_ app: XCUIApplication) -> XCUIElement {
