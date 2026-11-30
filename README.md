@@ -20,6 +20,8 @@ The app doesn't rebuild your controls. It shows the real Home Assistant frontend
 
 ## Get the app
 
+Requires macOS 14 Sonoma or later.
+
 - **Mac App Store:** A signed build with automatic updates will be available as a paid download.
 - **Build from source:** Free. Clone this repository and build it with Xcode. Build instructions follow with the first version.
 

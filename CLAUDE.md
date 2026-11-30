@@ -14,6 +14,7 @@ Build only what the MVP in `docs/roadmap.md` lists. Put any extra idea in `IDEAS
 
 ## Technology
 
+- Deployment target: macOS 14 Sonoma (see ADR 0010).
 - Swift and SwiftUI, Apple frameworks only. Ask before adding any third-party dependency.
 - App Sandbox on, only the entitlements the app needs.
 - Credentials live in the Keychain, never in files or the repository.
