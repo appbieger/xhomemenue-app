@@ -4,7 +4,7 @@ import SwiftUI
 struct XHomeMenueApp: App {
     var body: some Scene {
         MenuBarExtra("menuBar.title", systemImage: "house.fill") {
-            EmptyView()
+            PopoverView()
         }
         .menuBarExtraStyle(.window)
     }

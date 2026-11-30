@@ -17,6 +17,23 @@
           }
         }
       }
+    },
+    "popover.placeholder": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hier erscheint bald dein Dashboard."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your dashboard will appear here soon."
+          }
+        }
+      }
     }
   },
   "version": "1.0"
