@@ -12,6 +12,7 @@
 - Automatic switch between internal and external address, based on a reachability check (see [Architecture](architecture.md)).
 - Built-in offline demo dashboard (see [Architecture](architecture.md)).
 - **Give feedback** menu item that opens a prefilled GitHub issue.
+- **Quit** command, since the app has no Dock icon and no app menu.
 
 ## Stage 2
 
