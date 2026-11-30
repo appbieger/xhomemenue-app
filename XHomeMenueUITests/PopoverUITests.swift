@@ -6,16 +6,35 @@ final class PopoverUITests: XCTestCase {
 
     override func setUp() async throws {
         continueAfterFailure = false
+        // Always test the demo, even if the scheme sets a private dashboard.
+        app.launchEnvironment["XHOMEMENUE_DASHBOARD_URL"] = ""
+        app.launch()
     }
 
-    func testMenuBarIconOpensPopover() {
-        openPopover()
+    func testMenuBarIconOpensDemoDashboard() {
+        clickMenuBarIcon()
 
-        XCTAssertTrue(app.staticTexts["popover.placeholder"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.webViews.staticTexts["Zuhause"].waitForExistence(timeout: 15))
+    }
+
+    func testDashboardKeepsStateWhilePopoverIsClosed() {
+        clickMenuBarIcon()
+        let lamp = app.webViews.checkBoxes["Stehlampe umschalten"]
+        XCTAssertTrue(lamp.waitForExistence(timeout: 15))
+        let initialValue = lamp.value as? Int
+        lamp.click()
+        XCTAssertNotEqual(lamp.value as? Int, initialValue)
+
+        clickMenuBarIcon()
+        XCTAssertTrue(lamp.waitForNonExistence(timeout: 5))
+        clickMenuBarIcon()
+
+        XCTAssertTrue(lamp.waitForExistence(timeout: 5))
+        XCTAssertNotEqual(lamp.value as? Int, initialValue)
     }
 
     func testQuitButtonQuitsApp() {
-        openPopover()
+        clickMenuBarIcon()
 
         let quitButton = app.buttons["popover.quit"]
         XCTAssertTrue(quitButton.waitForExistence(timeout: 5))
@@ -24,8 +43,7 @@ final class PopoverUITests: XCTestCase {
         XCTAssertTrue(app.wait(for: .notRunning, timeout: 5))
     }
 
-    private func openPopover() {
-        app.launch()
+    private func clickMenuBarIcon() {
         app.menuBars.statusItems.firstMatch.click()
     }
 }

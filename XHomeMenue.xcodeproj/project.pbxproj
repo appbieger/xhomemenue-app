@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		A10000000000000000000001 /* SnapshotTesting in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000002 /* SnapshotTesting */; };
+		A10000000000000000000041 /* demo-dashboard in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000040 /* demo-dashboard */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -39,6 +40,7 @@
 		A10000000000000000000010 /* XHomeMenueTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = XHomeMenueTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A10000000000000000000015 /* XHomeMenueSnapshotTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = XHomeMenueSnapshotTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A1000000000000000000001B /* XHomeMenueUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = XHomeMenueUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000040 /* demo-dashboard */ = {isa = PBXFileReference; lastKnownFileType = folder; path = "demo-dashboard"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -104,6 +106,7 @@
 				A10000000000000000000011 /* XHomeMenueTests */,
 				A10000000000000000000016 /* XHomeMenueSnapshotTests */,
 				A1000000000000000000001C /* XHomeMenueUITests */,
+				A10000000000000000000040 /* demo-dashboard */,
 				A10000000000000000000022 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -265,6 +268,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A10000000000000000000041 /* demo-dashboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

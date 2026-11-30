@@ -10,7 +10,7 @@ final class PopoverSnapshotTests: XCTestCase {
     func testPopover() throws {
         for language in ["de", "en"] {
             for (name, appearance) in [("light", NSAppearance.Name.aqua), ("dark", .darkAqua)] {
-                let view = NSHostingView(rootView: PopoverView()
+                let view = NSHostingView(rootView: PopoverView { Color.clear }
                     .background(Color(nsColor: .windowBackgroundColor))
                     .environment(\.locale, Locale(identifier: language)))
                 view.appearance = NSAppearance(named: appearance)

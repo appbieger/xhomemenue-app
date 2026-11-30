@@ -1,13 +1,13 @@
 import SwiftUI
 
-struct PopoverView: View {
+/// The popover's own chrome around the dashboard.
+struct PopoverView<Dashboard: View>: View {
+    @ViewBuilder let dashboard: Dashboard
+
     var body: some View {
         VStack(spacing: 0) {
-            Text("popover.placeholder")
-                .multilineTextAlignment(.center)
-                .padding()
+            dashboard
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .accessibilityIdentifier("popover.placeholder")
             Divider()
             HStack {
                 Spacer()
@@ -19,6 +19,6 @@ struct PopoverView: View {
             }
             .padding(8)
         }
-        .frame(width: 360, height: 240)
+        .frame(width: 400, height: 600)
     }
 }
