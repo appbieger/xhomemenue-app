@@ -37,7 +37,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         #endif
         let isTesting = ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
-        if !controller.settings.isSetUp, !isTesting { openSetup() }
+        let settings = controller.settings
+        let isSetupOpen = !settings.isSetUp || settings.setupProgress != nil
+        if isSetupOpen, !settings.isDemo, !isTesting { openSetup() }
     }
 
     func openSetup() {

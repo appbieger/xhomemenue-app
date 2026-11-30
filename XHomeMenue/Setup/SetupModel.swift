@@ -1,15 +1,15 @@
 import Foundation
 import Observation
 
-/// Steps of the setup assistant (ADR 0014). Keeps its progress while the window is closed.
+/// Steps of the setup assistant (ADR 0014). Keeps its progress until setup is complete.
 @MainActor
 @Observable
 final class SetupModel {
-    enum Step: Equatable, Sendable {
+    enum Step: String, Codable, Sendable {
         case welcome, find, signIn, external, externalSignIn, dashboard, done
     }
 
-    var step = Step.welcome
+    var step = Step.welcome { didSet { saveProgress() } }
     var addressText = ""
     var externalText = ""
     var selectedPath: String?
@@ -26,6 +26,28 @@ final class SetupModel {
     init(controller: DashboardController) {
         self.controller = controller
         signIn = DashboardController(settings: controller.settings, trust: controller.trust)
+        guard let progress = controller.settings.setupProgress else { return }
+        server = progress.server.flatMap { try? ServerAddress($0) }
+        addressText = progress.server ?? ""
+        externalText = progress.externalText
+        selectedPath = progress.selectedPath
+        // Every later step needs the server.
+        step = server == nil ? .find : progress.step
+    }
+
+    /// Loads the sign-in page again if setup was interrupted there.
+    func resume() {
+        guard !signIn.isSigningIn, !signIn.isReady else { return }
+        switch step {
+        case .signIn: server.map { signIn.signIn(to: $0) }
+        case .externalSignIn: (try? ServerAddress(externalText)).map { signIn.signIn(to: $0) }
+        default: break
+        }
+    }
+
+    private func saveProgress() {
+        settings.setupProgress = step == .welcome ? nil : SetupProgress(
+            step: step, server: server?.url.absoluteString, externalText: externalText, selectedPath: selectedPath)
     }
 
     var canGoBack: Bool { step != .welcome && step != .done }

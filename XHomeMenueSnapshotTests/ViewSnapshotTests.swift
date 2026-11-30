@@ -17,29 +17,29 @@ final class ViewSnapshotTests: XCTestCase {
 
     func testSettings() throws {
         controller.settings.openMode = .fixed
-        try assertSnapshots(SettingsView(controller: controller))
+        try assertSnapshots(SettingsView(controller: controller, isLoginItem: { false }))
     }
 
     func testSetupWelcome() throws {
-        try assertSnapshots(SetupView(model: SetupModel(controller: controller)))
+        try assertSnapshots(SetupView(model: SetupModel(controller: controller), isLoginItem: { false }))
     }
 
     func testSetupExternal() throws {
         let model = SetupModel(controller: controller)
         model.step = .external
-        try assertSnapshots(SetupView(model: model))
+        try assertSnapshots(SetupView(model: model, isLoginItem: { false }))
     }
 
     func testSetupDashboard() throws {
         let model = SetupModel(controller: controller)
         model.step = .dashboard
-        try assertSnapshots(SetupView(model: model))
+        try assertSnapshots(SetupView(model: model, isLoginItem: { false }))
     }
 
     func testSetupDone() throws {
         let model = SetupModel(controller: controller)
         model.step = .done
-        try assertSnapshots(SetupView(model: model))
+        try assertSnapshots(SetupView(model: model, isLoginItem: { false }))
     }
 
     private func assertSnapshots(_ content: some View, testName: String = #function) throws {

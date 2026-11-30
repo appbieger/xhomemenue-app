@@ -5,6 +5,7 @@ import WebKit
 struct SettingsView: View {
     let controller: DashboardController
     var openSetup: () -> Void = {}
+    var isLoginItem = { SMAppService.mainApp.status == .enabled }
 
     @State private var internalText = ""
     @State private var externalText = ""
@@ -95,7 +96,7 @@ struct SettingsView: View {
     private func refresh() {
         internalText = settings.internalAddress ?? ""
         externalText = settings.externalAddress ?? ""
-        launchesAtLogin = SMAppService.mainApp.status == .enabled
+        launchesAtLogin = isLoginItem()
         fingerprints = controller.trust.fingerprints
     }
 
@@ -120,11 +121,11 @@ struct SettingsView: View {
     }
 
     private func setLaunchAtLogin(_ isOn: Bool) {
-        guard isOn != (SMAppService.mainApp.status == .enabled) else { return }
+        guard isOn != isLoginItem() else { return }
         do {
             if isOn { try SMAppService.mainApp.register() } else { try SMAppService.mainApp.unregister() }
         } catch {
-            launchesAtLogin = SMAppService.mainApp.status == .enabled
+            launchesAtLogin = isLoginItem()
         }
     }
 
@@ -148,7 +149,7 @@ struct DashboardPicker: View {
             ForEach(dashboards) { dashboard in
                 Text(dashboard.title).tag(String?.some(dashboard.path))
                 ForEach(dashboard.views.count > 1 ? dashboard.views : []) { view in
-                    Text("\(dashboard.title) – \(view.title)").tag(String?.some(view.path))
+                    Text(verbatim: "\(dashboard.title) – \(view.title)").tag(String?.some(view.path))
                 }
             }
         }

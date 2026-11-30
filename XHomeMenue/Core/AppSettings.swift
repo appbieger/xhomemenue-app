@@ -19,6 +19,14 @@ enum OpenMode: String, CaseIterable, Identifiable, Sendable {
     var id: Self { self }
 }
 
+/// Where the user left the setup assistant (ADR 0014).
+struct SetupProgress: Codable, Equatable, Sendable {
+    var step: SetupModel.Step
+    var server: String?
+    var externalText: String
+    var selectedPath: String?
+}
+
 /// The user's settings. Contains no credentials: the web view keeps the session.
 @MainActor
 @Observable
@@ -36,6 +44,10 @@ final class AppSettings {
         didSet { defaults.set(try? JSONEncoder().encode(dashboards), forKey: "dashboards") }
     }
 
+    var setupProgress: SetupProgress? {
+        didSet { defaults.set(setupProgress.flatMap { try? JSONEncoder().encode($0) }, forKey: "setupProgress") }
+    }
+
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         internalAddress = defaults.string(forKey: "internalAddress")
@@ -47,6 +59,8 @@ final class AppSettings {
         fixedPath = defaults.string(forKey: "fixedPath")
         dashboards = defaults.data(forKey: "dashboards")
             .flatMap { try? JSONDecoder().decode([Dashboard].self, from: $0) } ?? []
+        setupProgress = defaults.data(forKey: "setupProgress")
+            .flatMap { try? JSONDecoder().decode(SetupProgress.self, from: $0) }
     }
 
     var internalServer: ServerAddress? { internalAddress.flatMap { try? ServerAddress($0) } }
@@ -63,5 +77,6 @@ final class AppSettings {
         lastPath = nil
         fixedPath = nil
         dashboards = []
+        setupProgress = nil
     }
 }

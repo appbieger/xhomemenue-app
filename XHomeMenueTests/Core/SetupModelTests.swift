@@ -72,4 +72,33 @@ struct SetupModelTests {
         #expect(model.step == .done)
         #expect(model.controller.settings.savedPath == "/dashboard-cameras")
     }
+
+    @Test func progressSurvivesRestart() async {
+        let first = makeModel()
+        first.controller.settings.setupProgress = SetupProgress(
+            step: .external, server: "http://ha.test:8123", externalText: "https://away.test", selectedPath: nil)
+
+        let second = makeModel()
+        #expect(second.step == .external)
+        #expect(second.server?.port == 8123)
+        #expect(second.externalText == "https://away.test")
+
+        second.skipExternal()
+        #expect(makeModel().step == .dashboard)
+    }
+
+    @Test func progressWithoutServerStartsAtTheAddress() {
+        makeModel().controller.settings.setupProgress = SetupProgress(
+            step: .dashboard, server: nil, externalText: "", selectedPath: nil)
+        #expect(makeModel().step == .find)
+    }
+
+    @Test func finishedSetupClearsProgress() async {
+        let model = makeModel()
+        model.step = .done
+        #expect(model.controller.settings.setupProgress != nil)
+        model.controller.settings.isDemo = true // Keeps the test offline.
+        await model.next()
+        #expect(model.controller.settings.setupProgress == nil)
+    }
 }

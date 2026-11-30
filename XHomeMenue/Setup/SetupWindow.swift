@@ -24,6 +24,7 @@ final class SetupWindow {
             return window
         }()
         self.window = window
+        model.resume()
         NSApp.activate()
         window.makeKeyAndOrderFront(nil)
         // At launch, the app isn't active yet, and the window would open behind other apps.

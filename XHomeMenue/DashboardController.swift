@@ -53,6 +53,8 @@ final class DashboardController: NSObject {
         self.trust = trust
     }
 
+    var isSigningIn: Bool { allowsSignIn }
+
     // MARK: Opening
 
     /// Called when the popover opens and when the network changes.
