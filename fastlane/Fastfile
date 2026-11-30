@@ -1,0 +1,72 @@
+default_platform(:mac)
+
+# Builds, signs, and uploads to App Store Connect (ADR 0009). Submitting for review stays a manual step there.
+platform :mac do
+  desc "Build and upload a release. Run by the release workflow for a version tag."
+  lane :release do
+    setup_ci
+    api_key = app_store_connect_api_key(
+      key_id: ENV.fetch("ASC_KEY_ID"),
+      issuer_id: ENV.fetch("ASC_ISSUER_ID"),
+      key_content: ENV.fetch("ASC_KEY_CONTENT"),
+      is_key_content_base64: true
+    )
+    %w[APP INSTALLER].each do |kind|
+      path = File.join(Dir.tmpdir, "#{kind}.p12")
+      File.binwrite(path, ENV.fetch("#{kind}_CERTIFICATE").unpack1("m"))
+      import_certificate(
+        certificate_path: path,
+        certificate_password: ENV.fetch("CERTIFICATE_PASSWORD"),
+        keychain_name: ENV["MATCH_KEYCHAIN_NAME"],
+        keychain_password: ENV["MATCH_KEYCHAIN_PASSWORD"]
+      )
+    end
+    profile = File.join(Dir.tmpdir, "app.provisionprofile")
+    File.binwrite(profile, ENV.fetch("PROVISIONING_PROFILE").unpack1("m"))
+    profile_uuid = install_provisioning_profile(path: profile)
+
+    version = ENV.fetch("GITHUB_REF_NAME").delete_prefix("v")
+    build_mac_app(
+      project: "XHomeMenue.xcodeproj",
+      scheme: "XHomeMenue",
+      export_method: "app-store",
+      export_options: {
+        signingStyle: "manual",
+        provisioningProfiles: { "com.appbieger.XHome-Menue" => profile_uuid }
+      },
+      xcargs: {
+        MARKETING_VERSION: version,
+        CURRENT_PROJECT_VERSION: ENV.fetch("GITHUB_RUN_NUMBER"),
+        CODE_SIGN_STYLE: "Manual",
+        CODE_SIGN_IDENTITY: "Apple Distribution",
+        DEVELOPMENT_TEAM: ENV.fetch("TEAM_ID"),
+        PROVISIONING_PROFILE_SPECIFIER: profile_uuid
+      }.map { |key, value| "#{key}=#{value.shellescape}" }.join(" ")
+    )
+    frame_screenshots
+    upload_to_app_store(
+      api_key: api_key,
+      platform: "osx",
+      app_version: version,
+      submit_for_review: false,
+      force: true,
+      overwrite_screenshots: true,
+      precheck_include_in_app_purchases: false
+    )
+  end
+
+  desc "Place the user guide screenshots on a canvas in an App Store size."
+  lane :frame_screenshots do
+    { "de-DE" => "de", "en-US" => "en" }.each do |locale, language|
+      target = File.join(Dir.pwd, "screenshots", locale)
+      FileUtils.mkdir_p(target)
+      names = [["light", "01-popover"], ["dark", "01-popover"], ["light", "07-dashboard-picker"], ["light", "08-settings"]]
+      names.each_with_index do |(appearance, name), index|
+        source = File.join(Dir.pwd, "..", "docs", "screenshots", "#{language}-#{appearance}", "#{name}.png")
+        # Opaque JPEG, because App Store Connect rejects images with transparency.
+        sh("sips", "-s", "format", "jpeg", "-s", "formatOptions", "best", "--padToHeightWidth", "1600", "2560",
+           "--padColor", "0A5BD6", source, "--out", File.join(target, "#{index + 1}-#{name}-#{appearance}.jpg"))
+      end
+    end
+  end
+end

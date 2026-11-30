@@ -1,0 +1,33 @@
+name: Release
+
+# Builds and uploads a tagged version to App Store Connect (ADR 0009). Never submits it for review.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: xcode-27
+    timeout-minutes: 45
+    environment: app-store
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+      - run: bundle install
+      - run: bundle exec fastlane mac release
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_CONTENT: ${{ secrets.ASC_KEY_CONTENT }}
+          APP_CERTIFICATE: ${{ secrets.APP_CERTIFICATE }}
+          INSTALLER_CERTIFICATE: ${{ secrets.INSTALLER_CERTIFICATE }}
+          CERTIFICATE_PASSWORD: ${{ secrets.CERTIFICATE_PASSWORD }}
+          PROVISIONING_PROFILE: ${{ secrets.PROVISIONING_PROFILE }}
+          TEAM_ID: ${{ secrets.TEAM_ID }}

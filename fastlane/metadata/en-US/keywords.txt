@@ -1,0 +1,1 @@
+home assistant,smart home,dashboard,menu bar,camera,light,home automation

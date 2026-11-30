@@ -1,0 +1,15 @@
+XHome Menue shows your Home Assistant dashboard in the menu bar of your Mac. Click the house icon to open exactly the view you need: your overview, your cameras, or any other view from your Home Assistant.
+
+The app doesn't rebuild anything. It shows your real dashboard, so every card works, including cameras and custom cards.
+
+• Content only, without header and sidebar
+• Switch dashboards and views in the popover
+• Opens where you left off
+• Switches between your local and external address automatically
+• Finds Home Assistant on your network
+• Supports self-signed certificates after you confirm them
+• Three sizes, launch at login
+• Built-in demo without a server
+• No tracking, no analytics
+
+Requires your own Home Assistant server. XHome Menue is an independent project and isn't affiliated with the Home Assistant project or Nabu Casa.
