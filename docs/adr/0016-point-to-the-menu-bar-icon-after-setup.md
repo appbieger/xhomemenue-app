@@ -1,6 +1,6 @@
 # 0016. Point to the menu bar icon after setup
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-11-30
 
 ## Context

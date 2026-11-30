@@ -1,6 +1,6 @@
 # 0014. Guide first-run setup with an assistant and Bonjour discovery
 
-- Status: Accepted
+- Status: Accepted, opening the popover in step 7 superseded by [0016](0016-point-to-the-menu-bar-icon-after-setup.md)
 - Date: 2026-11-30
 
 ## Context
