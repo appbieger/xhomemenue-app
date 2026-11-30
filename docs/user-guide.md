@@ -40,7 +40,7 @@ When you start XHome Menue for the first time, the setup assistant opens. Use **
 
 ## Switch dashboards
 
-Choose a dashboard or view from the picker at the top of the popover. Next time you open the popover, it shows the dashboard you used last. To always start on the same dashboard, change **When opening, show** in **Settings**.
+Choose a dashboard or view from the picker at the top of the popover. The arrow buttons next to it go back and forward through the pages you visited. Next time you open the popover, it shows the dashboard you used last. To always start on the same dashboard, change **When opening, show** in **Settings**.
 
 ![Dashboard picker](screenshots/en-light/07-dashboard-picker.png)
 

@@ -54,4 +54,11 @@ enum PageKind: Equatable {
             self = .dashboard
         }
     }
+
+    /// Whether the back and forward buttons may lead to a page: not to the sign-in page, and not to another server,
+    /// such as the internal address after a switch to the external one.
+    static func isNavigable(_ url: URL?, server: ServerAddress?) -> Bool {
+        guard let url, let server else { return false }
+        return PageKind(url, server: server) == .dashboard
+    }
 }

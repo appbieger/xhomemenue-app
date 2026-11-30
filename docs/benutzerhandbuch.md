@@ -40,7 +40,7 @@ Beim ersten Start öffnet sich der Einrichtungsassistent. Mit **Zurück** und **
 
 ## Dashboard wechseln
 
-Wähle oben im Popover ein Dashboard oder eine Ansicht aus. Beim nächsten Öffnen zeigt das Popover das zuletzt genutzte Dashboard. Soll es immer mit demselben Dashboard starten, ändere **Beim Öffnen anzeigen** in den **Einstellungen**.
+Wähle oben im Popover ein Dashboard oder eine Ansicht aus. Mit den Pfeilen daneben gehst du durch die besuchten Seiten vor und zurück. Beim nächsten Öffnen zeigt das Popover das zuletzt genutzte Dashboard. Soll es immer mit demselben Dashboard starten, ändere **Beim Öffnen anzeigen** in den **Einstellungen**.
 
 ![Dashboard-Auswahl](screenshots/de-light/07-dashboard-picker.png)
 

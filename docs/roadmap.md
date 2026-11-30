@@ -6,6 +6,7 @@
 - Dashboard without the header and sidebar, content only.
 - Setup assistant: welcome, find Home Assistant via Bonjour or enter the address, trust the certificate if needed, sign in, optional external address, choose a dashboard, done (see [ADR 0014](adr/0014-setup-assistant-with-bonjour-discovery.md)).
 - Dashboard picker in the popover header with all dashboards and views. The popover reopens on the last shown dashboard, or on a fixed one if the user prefers (see [ADR 0013](adr/0013-remember-dashboard-and-handle-runtime-errors.md)).
+- Back and forward buttons in the popover header.
 - Defined states for runtime errors: expired sign-in, unreachable Home Assistant, deleted dashboard, blank page, crashed web content, unexpected page (see ADR 0013).
 - Three popover sizes: small, medium, and large.
 - The session persists, no repeated sign-in.
@@ -34,7 +35,7 @@
 
 ## Screens
 
-1. **Popover:** Header with dashboard picker and buttons for reload, open in Home Assistant, and settings. The dashboard below. A footer shows the connection: local, external, or demo.
+1. **Popover:** Header with back and forward buttons, dashboard picker, and buttons for reload, open in Home Assistant, and settings. The dashboard below. A footer shows the connection: local, external, or demo.
 2. **Setup assistant:** Seven steps with **Back** and **Continue**: welcome with **Try the demo**, list of found Home Assistant instances with manual entry, certificate (if needed), sign-in, optional external address, dashboard choice, and done.
 3. **Settings:** Local address, external address, home network (Wi-Fi chips with **+ Current Wi-Fi**), start dashboard, popover size, launch at login, and sign out.
 

@@ -20,6 +20,14 @@ struct PopoverView: View {
 
     private var header: some View {
         HStack {
+            Button("popover.back", systemImage: "chevron.backward") { controller.goBack() }
+                .keyboardShortcut("[")
+                .disabled(!controller.canGoBack || controller.state != .showing)
+                .accessibilityIdentifier("popover.back")
+            Button("popover.forward", systemImage: "chevron.forward") { controller.goForward() }
+                .keyboardShortcut("]")
+                .disabled(!controller.canGoForward || controller.state != .showing)
+                .accessibilityIdentifier("popover.forward")
             if settings.isDemo || !settings.isSetUp {
                 Text("menuBar.title").font(.headline)
             } else {

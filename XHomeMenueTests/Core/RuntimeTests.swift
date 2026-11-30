@@ -16,6 +16,15 @@ struct RuntimeTests {
     }
 
     @Test(arguments: [
+        ("http://ha.test:8123/lovelace/0", true), ("http://ha.test:8123/auth/authorize", false),
+        ("https://away.test/lovelace/0", false), ("file:///demo.html", false), (nil, false),
+    ] as [(String?, Bool)])
+    func historyStaysInsideHomeAssistant(url: String?, expected: Bool) {
+        #expect(PageKind.isNavigable(url.flatMap { URL(string: $0) }, server: server) == expected)
+        #expect(!PageKind.isNavigable(URL(string: "http://ha.test:8123/"), server: nil))
+    }
+
+    @Test(arguments: [
         (RuntimeError.signInExpired, RuntimeError.Action.signIn),
         (.unreachable(.noAnswer), .retry),
         (.unreachable(.starting), .retry),

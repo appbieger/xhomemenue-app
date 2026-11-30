@@ -1,1536 +1,1570 @@
 {
-  "sourceLanguage": "en",
-  "strings": {
-    "action.reload": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Neu laden"
+  "sourceLanguage" : "en",
+  "strings" : {
+    "action.reload" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neu laden"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reload"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reload"
           }
         }
       }
     },
-    "action.retry": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Erneut versuchen"
+    "action.retry" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erneut versuchen"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Try again"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try again"
           }
         }
       }
     },
-    "action.reviewCertificate": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zertifikat prüfen"
+    "action.reviewCertificate" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zertifikat prüfen"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Review certificate"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Review certificate"
           }
         }
       }
     },
-    "action.signIn": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Erneut anmelden"
+    "action.signIn" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erneut anmelden"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sign in again"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign in again"
           }
         }
       }
     },
-    "button.cancel": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abbrechen"
+    "button.cancel" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abbrechen"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cancel"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
           }
         }
       }
     },
-    "button.ok": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OK"
+    "button.ok" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OK"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
           }
         }
       }
     },
-    "certificate.fingerprint %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SHA-256: %@"
+    "certificate.fingerprint %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SHA-256: %@"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SHA-256: %@"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SHA-256: %@"
           }
         }
       }
     },
-    "certificate.host %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Server: %@"
+    "certificate.host %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Server: %@"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Server: %@"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Server: %@"
           }
         }
       }
     },
-    "certificate.subject %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ausgestellt für: %@"
+    "certificate.subject %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ausgestellt für: %@"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Issued to: %@"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Issued to: %@"
           }
         }
       }
     },
-    "certificate.trust": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Diesem Zertifikat vertrauen"
+    "certificate.trust" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diesem Zertifikat vertrauen"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Trust this certificate"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trust this certificate"
           }
         }
       }
     },
-    "certificate.validity %@ %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gültig von %1$@ bis %2$@"
+    "certificate.validity %@ %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gültig von %1$@ bis %2$@"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Valid from %1$@ to %2$@"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valid from %1$@ to %2$@"
           }
         }
       }
     },
-    "connection.demo": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Demo"
+    "connection.demo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demo"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Demo"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demo"
           }
         }
       }
     },
-    "connection.external": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Extern"
+    "connection.external" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Extern"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "External"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "External"
           }
         }
       }
     },
-    "connection.local": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lokal"
+    "connection.local" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lokal"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Local"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Local"
           }
         }
       }
     },
-    "connection.none": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nicht verbunden"
+    "connection.none" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht verbunden"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Not connected"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not connected"
           }
         }
       }
     },
-    "dashboard.default": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Übersicht"
+    "dashboard.default" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Übersicht"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Overview"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overview"
           }
         }
       }
     },
-    "empty.message": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verbinde XHome Menue mit deinem Home Assistant, um hier dein Dashboard zu sehen."
+    "empty.message" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbinde XHome Menue mit deinem Home Assistant, um hier dein Dashboard zu sehen."
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Connect XHome Menue to your Home Assistant to see your dashboard here."
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connect XHome Menue to your Home Assistant to see your dashboard here."
           }
         }
       }
     },
-    "empty.openSettings": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Einstellungen öffnen"
+    "empty.openSettings" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen öffnen"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open Settings"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Settings"
           }
         }
       }
     },
-    "empty.setUp": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Einrichten"
+    "empty.setUp" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einrichten"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Set Up"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set Up"
           }
         }
       }
     },
-    "empty.tryDemo": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Demo ausprobieren"
+    "empty.tryDemo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demo ausprobieren"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Try the demo"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try the demo"
           }
         }
       }
     },
-    "error.certificate.changed": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Das Zertifikat hat sich geändert. Das kann ein Angriff sein oder ein erneuertes Zertifikat. Vertraue ihm nur, wenn du die Änderung erwartest."
+    "error.certificate.changed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Zertifikat hat sich geändert. Das kann ein Angriff sein oder ein erneuertes Zertifikat. Vertraue ihm nur, wenn du die Änderung erwartest."
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The certificate has changed. This can be an attack or a renewed certificate. Trust it only if you expect the change."
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The certificate has changed. This can be an attack or a renewed certificate. Trust it only if you expect the change."
           }
         }
       }
     },
-    "error.certificate.expired": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Das Zertifikat dieses Servers ist abgelaufen. Erneuere es in Home Assistant."
+    "error.certificate.expired" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Zertifikat dieses Servers ist abgelaufen. Erneuere es in Home Assistant."
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This server's certificate has expired. Renew it in Home Assistant."
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This server's certificate has expired. Renew it in Home Assistant."
           }
         }
       }
     },
-    "error.certificate.hostMismatch": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Das Zertifikat gehört zu einem anderen Server. Prüfe die Adresse."
+    "error.certificate.hostMismatch" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Zertifikat gehört zu einem anderen Server. Prüfe die Adresse."
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The certificate belongs to a different server. Check the address."
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The certificate belongs to a different server. Check the address."
           }
         }
       }
     },
-    "error.certificate.untrusted": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dein Mac vertraut dem Zertifikat dieses Servers nicht. Prüfe, ob es zu deinem Home Assistant gehört."
+    "error.certificate.untrusted" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Mac vertraut dem Zertifikat dieses Servers nicht. Prüfe, ob es zu deinem Home Assistant gehört."
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your Mac doesn't trust this server's certificate. Check that it belongs to your Home Assistant."
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your Mac doesn't trust this server's certificate. Check that it belongs to your Home Assistant."
           }
         }
       }
     },
-    "error.hostNotFound": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Der Name wurde nicht gefunden. Prüfe die Schreibweise und dein Netzwerk."
+    "error.hostNotFound" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Name wurde nicht gefunden. Prüfe die Schreibweise und dein Netzwerk."
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The name wasn't found. Check the spelling and your network."
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The name wasn't found. Check the spelling and your network."
           }
         }
       }
     },
-    "error.insecureConnection": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "macOS blockiert die unverschlüsselte Verbindung zu dieser Adresse. Verwende eine Adresse mit https."
+    "error.insecureConnection" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS blockiert die unverschlüsselte Verbindung zu dieser Adresse. Verwende eine Adresse mit https."
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "macOS blocks the unencrypted connection to this address. Use an https address."
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS blocks the unencrypted connection to this address. Use an https address."
           }
         }
       }
     },
-    "error.invalidAddress": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Diese Adresse ist ungültig. Gib sie so ein: http://homeassistant.local:8123"
+    "error.invalidAddress" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Adresse ist ungültig. Gib sie so ein: http://homeassistant.local:8123"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This address isn't valid. Enter it like this: http://homeassistant.local:8123"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This address isn't valid. Enter it like this: http://homeassistant.local:8123"
           }
         }
       }
     },
-    "error.localNetworkDenied": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "macOS erlaubt den Zugriff auf das lokale Netzwerk nicht. Erlaube ihn unter Systemeinstellungen > Datenschutz & Sicherheit > Lokales Netzwerk."
+    "error.localNetworkDenied" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS erlaubt den Zugriff auf das lokale Netzwerk nicht. Erlaube ihn unter Systemeinstellungen > Datenschutz & Sicherheit > Lokales Netzwerk."
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "macOS blocks access to the local network. Allow it in System Settings > Privacy & Security > Local Network."
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS blocks access to the local network. Allow it in System Settings > Privacy & Security > Local Network."
           }
         }
       }
     },
-    "error.noAnswer": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Home Assistant antwortet nicht. Prüfe, ob es läuft und der Port stimmt."
+    "error.noAnswer" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Home Assistant antwortet nicht. Prüfe, ob es läuft und der Port stimmt."
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Home Assistant doesn't respond. Check that it runs and the port is right."
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Home Assistant doesn't respond. Check that it runs and the port is right."
           }
         }
       }
     },
-    "error.notHomeAssistant": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Unter dieser Adresse antwortet etwas, aber nicht Home Assistant. Prüfe Adresse und Port."
+    "error.notHomeAssistant" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unter dieser Adresse antwortet etwas, aber nicht Home Assistant. Prüfe Adresse und Port."
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Something answers at this address, but it isn't Home Assistant. Check the address and port."
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Something answers at this address, but it isn't Home Assistant. Check the address and port."
           }
         }
       }
     },
-    "error.offline": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dein Mac ist offline. Die App verbindet sich wieder, sobald das Netzwerk da ist."
+    "error.offline" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Mac ist offline. Die App verbindet sich wieder, sobald das Netzwerk da ist."
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your Mac is offline. The app reconnects when the network returns."
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your Mac is offline. The app reconnects when the network returns."
           }
         }
       }
     },
-    "error.onboardingNotFinished": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Home Assistant ist noch nicht eingerichtet. Schließe die Einrichtung zuerst im Browser ab."
+    "error.onboardingNotFinished" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Home Assistant ist noch nicht eingerichtet. Schließe die Einrichtung zuerst im Browser ab."
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Home Assistant isn't set up yet. Finish its setup in the browser first."
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Home Assistant isn't set up yet. Finish its setup in the browser first."
           }
         }
       }
     },
-    "error.redirected %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Die Adresse leitet zu einem anderen Server weiter: %@"
+    "error.redirected %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Adresse leitet zu einem anderen Server weiter: %@"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The address redirects to a different server: %@"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The address redirects to a different server: %@"
           }
         }
       }
     },
-    "error.starting": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Home Assistant startet gerade. Versuche es gleich noch einmal."
+    "error.starting" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Home Assistant startet gerade. Versuche es gleich noch einmal."
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Home Assistant is starting. Try again in a moment."
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Home Assistant is starting. Try again in a moment."
           }
         }
       }
     },
-    "menuBar.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "XHome Menue"
+    "menuBar.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "XHome Menue"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "XHome Menue"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "XHome Menue"
           }
         }
       }
     },
-    "popover.connecting": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verbinde …"
+    "popover.back" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zurück"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Connecting…"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back"
           }
         }
       }
     },
-    "popover.dashboard": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dashboard"
+    "popover.connecting" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbinde …"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dashboard"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connecting…"
           }
         }
       }
     },
-    "popover.fallbackNotice": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Das gespeicherte Dashboard gibt es nicht mehr. Du siehst das Standard-Dashboard."
+    "popover.dashboard" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dashboard"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The saved dashboard no longer exists. This is the default dashboard."
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dashboard"
           }
         }
       }
     },
-    "popover.feedback": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Feedback geben"
+    "popover.fallbackNotice" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das gespeicherte Dashboard gibt es nicht mehr. Du siehst das Standard-Dashboard."
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Give feedback"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The saved dashboard no longer exists. This is the default dashboard."
           }
         }
       }
     },
-    "popover.more": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mehr"
+    "popover.feedback" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feedback geben"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "More"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Give feedback"
           }
         }
       }
     },
-    "popover.openInBrowser": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "In Home Assistant öffnen"
+    "popover.forward" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vor"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open in Home Assistant"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forward"
           }
         }
       }
     },
-    "popover.quit": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Beenden"
+    "popover.more" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mehr"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quit"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "More"
           }
         }
       }
     },
-    "popover.reload": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Neu laden"
+    "popover.openInBrowser" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Home Assistant öffnen"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reload"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open in Home Assistant"
           }
         }
       }
     },
-    "popover.settings": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Einstellungen"
+    "popover.quit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beenden"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Settings"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quit"
           }
         }
       }
     },
-    "redirect.follow": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Weiterleitung folgen"
+    "popover.reload" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neu laden"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Follow redirect"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reload"
           }
         }
       }
     },
-    "runtime.blank": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Das Dashboard lädt nicht."
+    "popover.settings" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The dashboard doesn't load."
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings"
           }
         }
       }
     },
-    "runtime.crashed": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Das Dashboard wurde unerwartet beendet."
+    "redirect.follow" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weiterleitung folgen"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The dashboard stopped unexpectedly."
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Follow redirect"
           }
         }
       }
     },
-    "runtime.signInExpired": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Die Anmeldung ist abgelaufen."
+    "runtime.blank" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Dashboard lädt nicht."
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sign-in expired."
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dashboard doesn't load."
           }
         }
       }
     },
-    "runtime.unexpectedPage": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Das ist nicht dein Home Assistant. Prüfe die Adresse und ob dein WLAN eine Anmeldung verlangt."
+    "runtime.crashed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Dashboard wurde unerwartet beendet."
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This isn't your Home Assistant. Check the address and whether your Wi-Fi requires a login."
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dashboard stopped unexpectedly."
           }
         }
       }
     },
-    "runtime.unreachable": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Home Assistant ist nicht erreichbar."
+    "runtime.signInExpired" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Anmeldung ist abgelaufen."
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Home Assistant isn't reachable."
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign-in expired."
           }
         }
       }
     },
-    "settings.addresses": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Adressen"
+    "runtime.unexpectedPage" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das ist nicht dein Home Assistant. Prüfe die Adresse und ob dein WLAN eine Anmeldung verlangt."
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Addresses"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This isn't your Home Assistant. Check the address and whether your Wi-Fi requires a login."
           }
         }
       }
     },
-    "settings.certificates": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vertraute Zertifikate"
+    "runtime.unreachable" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Home Assistant ist nicht erreichbar."
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Trusted certificates"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Home Assistant isn't reachable."
           }
         }
       }
     },
-    "settings.dashboard": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dashboard"
+    "settings.addresses" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adressen"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dashboard"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Addresses"
           }
         }
       }
     },
-    "settings.dashboard.none": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Standard"
+    "settings.certificates" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vertraute Zertifikate"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Default"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trusted certificates"
           }
         }
       }
     },
-    "settings.external": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Externe Adresse"
+    "settings.dashboard" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dashboard"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "External address"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dashboard"
           }
         }
       }
     },
-    "settings.internal": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lokale Adresse"
+    "settings.dashboard.none" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standard"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Local address"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Default"
           }
         }
       }
     },
-    "settings.launchAtLogin": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Beim Anmelden starten"
+    "settings.external" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Externe Adresse"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Launch at login"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "External address"
           }
         }
       }
     },
-    "settings.leaveDemo": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Demo beenden"
+    "settings.internal" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lokale Adresse"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Leave demo"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Local address"
           }
         }
       }
     },
-    "settings.openMode": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Beim Öffnen anzeigen"
+    "settings.launchAtLogin" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beim Anmelden starten"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "When opening, show"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Launch at login"
           }
         }
       }
     },
-    "settings.openMode.fixed": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Immer dieses Dashboard"
+    "settings.leaveDemo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demo beenden"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Always this dashboard"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leave demo"
           }
         }
       }
     },
-    "settings.openMode.last": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zuletzt gezeigtes Dashboard"
+    "settings.openMode" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beim Öffnen anzeigen"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Last shown dashboard"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When opening, show"
           }
         }
       }
     },
-    "settings.openSetup": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Einrichtungsassistent öffnen"
+    "settings.openMode.fixed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Immer dieses Dashboard"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open setup assistant"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Always this dashboard"
           }
         }
       }
     },
-    "settings.popover": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Popover"
+    "settings.openMode.last" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zuletzt gezeigtes Dashboard"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Popover"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last shown dashboard"
           }
         }
       }
     },
-    "settings.removeCertificate": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Entfernen"
+    "settings.openSetup" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einrichtungsassistent öffnen"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remove"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open setup assistant"
           }
         }
       }
     },
-    "settings.saveAddresses": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Prüfen und sichern"
+    "settings.popover" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Popover"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Check and save"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Popover"
           }
         }
       }
     },
-    "settings.signOut": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abmelden"
+    "settings.removeCertificate" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entfernen"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sign out"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove"
           }
         }
       }
     },
-    "settings.signOut.question": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abmelden und alle Daten dieser Instanz entfernen?"
+    "settings.saveAddresses" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prüfen und sichern"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sign out and remove all data of this instance?"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check and save"
           }
         }
       }
     },
-    "settings.size": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Größe des Popovers"
+    "settings.signOut" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abmelden"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Popover size"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign out"
           }
         }
       }
     },
-    "settings.size.large": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Groß"
+    "settings.signOut.question" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abmelden und alle Daten dieser Instanz entfernen?"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Large"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign out and remove all data of this instance?"
           }
         }
       }
     },
-    "settings.size.medium": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mittel"
+    "settings.size" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Größe des Popovers"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Medium"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Popover size"
           }
         }
       }
     },
-    "settings.size.small": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Klein"
+    "settings.size.large" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Groß"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Small"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Large"
           }
         }
       }
     },
-    "setup.back": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zurück"
+    "settings.size.medium" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mittel"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Back"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medium"
           }
         }
       }
     },
-    "setup.continue": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Weiter"
+    "settings.size.small" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klein"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Continue"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Small"
           }
         }
       }
     },
-    "setup.dashboard.text": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dieses Dashboard öffnet sich zuerst."
+    "setup.back" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zurück"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This dashboard opens first."
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back"
           }
         }
       }
     },
-    "setup.dashboard.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dashboard wählen"
+    "setup.continue" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weiter"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choose a dashboard"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continue"
           }
         }
       }
     },
-    "setup.done.text": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Klicke auf dieses Symbol in der Menüleiste, um dein Dashboard zu öffnen."
+    "setup.dashboard.text" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Dashboard öffnet sich zuerst."
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Click this icon in the menu bar to open your dashboard."
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This dashboard opens first."
           }
         }
       }
     },
-    "setup.done.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alles bereit"
+    "setup.dashboard.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dashboard wählen"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "All set"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a dashboard"
           }
         }
       }
     },
-    "setup.external.text": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gib die Adresse ein, unter der du Home Assistant von unterwegs erreichst. Du meldest dich dort einmal an."
+    "setup.done.text" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klicke auf dieses Symbol in der Menüleiste, um dein Dashboard zu öffnen."
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enter the address for reaching Home Assistant away from home. You sign in there once."
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Click this icon in the menu bar to open your dashboard."
           }
         }
       }
     },
-    "setup.external.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Unterwegs"
+    "setup.done.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alles bereit"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Away from home"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All set"
           }
         }
       }
     },
-    "setup.find.address": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Adresse"
+    "setup.external.text" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib die Adresse ein, unter der du Home Assistant von unterwegs erreichst. Du meldest dich dort einmal an."
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Address"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter the address for reaching Home Assistant away from home. You sign in there once."
           }
         }
       }
     },
-    "setup.find.nothing": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kein Home Assistant gefunden. Gib die Adresse unten ein."
+    "setup.external.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unterwegs"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No Home Assistant found. Enter the address below."
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Away from home"
           }
         }
       }
     },
-    "setup.find.searching": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Suche …"
+    "setup.find.address" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adresse"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Searching…"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Address"
           }
         }
       }
     },
-    "setup.find.text": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wähle dein Home Assistant aus oder gib die Adresse ein. macOS fragt dabei nach dem Zugriff auf das lokale Netzwerk."
+    "setup.find.nothing" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Home Assistant gefunden. Gib die Adresse unten ein."
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pick your Home Assistant or enter its address. macOS asks for access to the local network."
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Home Assistant found. Enter the address below."
           }
         }
       }
     },
-    "setup.find.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Home Assistant finden"
+    "setup.find.searching" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suche …"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Find Home Assistant"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Searching…"
           }
         }
       }
     },
-    "setup.finish": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fertig"
+    "setup.find.text" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle dein Home Assistant aus oder gib die Adresse ein. macOS fragt dabei nach dem Zugriff auf das lokale Netzwerk."
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Done"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pick your Home Assistant or enter its address. macOS asks for access to the local network."
           }
         }
       }
     },
-    "setup.signIn.done": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Du bist angemeldet."
+    "setup.find.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Home Assistant finden"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You're signed in."
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Find Home Assistant"
           }
         }
       }
     },
-    "setup.signIn.text": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Melde dich bei Home Assistant an."
+    "setup.finish" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fertig"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sign in to Home Assistant."
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
           }
         }
       }
     },
-    "setup.skip": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Überspringen"
+    "setup.signIn.done" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du bist angemeldet."
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Skip"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You're signed in."
           }
         }
       }
     },
-    "setup.welcome.text": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "XHome Menue zeigt dein Home-Assistant-Dashboard in der Menüleiste."
+    "setup.signIn.text" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Melde dich bei Home Assistant an."
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "XHome Menue shows your Home Assistant dashboard in the menu bar."
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign in to Home Assistant."
           }
         }
       }
     },
-    "setup.welcome.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Willkommen"
+    "setup.skip" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Überspringen"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Welcome"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skip"
+          }
+        }
+      }
+    },
+    "setup.welcome.text" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "XHome Menue zeigt dein Home-Assistant-Dashboard in der Menüleiste."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "XHome Menue shows your Home Assistant dashboard in the menu bar."
+          }
+        }
+      }
+    },
+    "setup.welcome.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Willkommen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Welcome"
           }
         }
       }
     }
   },
-  "version": "1.0"
+  "version" : "1.0"
 }

@@ -20,6 +20,8 @@ final class DashboardController: NSObject {
     var showsFallbackNotice = false
     private(set) var suggestedExternalURL: String?
     private(set) var currentPath: String?
+    private(set) var canGoBack = false
+    private(set) var canGoForward = false
 
     @ObservationIgnored let settings: AppSettings
     @ObservationIgnored let trust: CertificateTrust
@@ -31,7 +33,7 @@ final class DashboardController: NSObject {
     @ObservationIgnored private var openTask: Task<Void, Never>?
     @ObservationIgnored private var loadTask: Task<Void, Never>?
     @ObservationIgnored private var retryTask: Task<Void, Never>?
-    @ObservationIgnored private var urlObservation: NSKeyValueObservation?
+    @ObservationIgnored private var observations: [NSKeyValueObservation] = []
     @ObservationIgnored private var monitor: NWPathMonitor?
 
     @ObservationIgnored private(set) lazy var webView: WKWebView = {
@@ -42,9 +44,16 @@ final class DashboardController: NSObject {
         let webView = WKWebView(frame: .zero, configuration: configuration)
         webView.navigationDelegate = self
         webView.uiDelegate = self
-        urlObservation = webView.observe(\.url) { [weak self] _, _ in
-            Task { @MainActor in self?.urlDidChange() }
-        }
+        observations = [
+            webView.observe(\.url) { [weak self] _, _ in
+                Task { @MainActor in
+                    self?.urlDidChange()
+                    self?.updateHistory()
+                }
+            },
+            webView.observe(\.canGoBack) { [weak self] _, _ in Task { @MainActor in self?.updateHistory() } },
+            webView.observe(\.canGoForward) { [weak self] _, _ in Task { @MainActor in self?.updateHistory() } },
+        ]
         return webView
     }()
 
@@ -97,6 +106,20 @@ final class DashboardController: NSObject {
     func reload() {
         guard let server, !settings.isDemo else { return restart() }
         load(webView.url.flatMap { PageKind($0, server: server) == .dashboard ? $0 : nil } ?? startURL(server))
+    }
+
+    func goBack() {
+        if canGoBack { webView.goBack() }
+    }
+
+    func goForward() {
+        if canGoForward { webView.goForward() }
+    }
+
+    private func updateHistory() {
+        let history = webView.backForwardList
+        canGoBack = webView.canGoBack && PageKind.isNavigable(history.backItem?.url, server: server)
+        canGoForward = webView.canGoForward && PageKind.isNavigable(history.forwardItem?.url, server: server)
     }
 
     func show(path: String) {
@@ -293,6 +316,10 @@ extension DashboardController: WKNavigationDelegate, WKUIDelegate {
         guard !hasReloadedAfterCrash else { return fail(.crashed) }
         hasReloadedAfterCrash = true
         reload()
+    }
+
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation?) {
+        updateHistory()
     }
 
     private func navigationFailed(_ error: any Error) {
