@@ -6,7 +6,11 @@ import WebKit
 final class DashboardModel {
     private let url: URL
     private(set) lazy var webView: WKWebView = {
-        let webView = WKWebView()
+        let configuration = WKWebViewConfiguration()
+        if let script = DashboardStyle.userScript() {
+            configuration.userContentController.addUserScript(script)
+        }
+        let webView = WKWebView(frame: .zero, configuration: configuration)
         if url.isFileURL {
             webView.loadFileURL(url, allowingReadAccessTo: url.deletingLastPathComponent())
         } else {
