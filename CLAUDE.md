@@ -28,6 +28,7 @@ Build only what the MVP in `docs/roadmap.md` lists. Put any extra idea in `IDEAS
 ## Working rules
 
 - Work in small steps. The app must build after every step, then commit.
+- Until the first App Store release, commit directly to `main`. Pull requests start after the first release.
 - This repository is public and MIT licensed. Never commit credentials, addresses, tokens, or other private data, not even temporarily.
 - Ask before anything that costs money.
 - Don't publish anything and don't upload to App Store Connect or TestFlight without approval.
