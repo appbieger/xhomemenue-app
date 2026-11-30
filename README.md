@@ -29,8 +29,6 @@ Requires macOS 14 Sonoma or later.
 
 Requires Xcode 27. Open `XHomeMenue.xcodeproj`, select the **XHomeMenue** scheme, and press **Run**. The app appears in the menu bar, not in the Dock.
 
-The app shows the bundled demo dashboard. To load your own Home Assistant in a debug build, set the environment variable `XHOMEMENUE_DASHBOARD_URL` to the `https` address of a dashboard. Duplicate the scheme, turn off **Shared**, and set the variable there, so your address stays out of the repository.
-
 ### Tests
 
 Run all tests with **Product > Test** or:

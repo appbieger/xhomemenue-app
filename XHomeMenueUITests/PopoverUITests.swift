@@ -6,8 +6,6 @@ final class PopoverUITests: XCTestCase {
 
     override func setUp() async throws {
         continueAfterFailure = false
-        // Always test the demo, even if the scheme sets a private dashboard.
-        app.launchEnvironment["XHOMEMENUE_DASHBOARD_URL"] = ""
     }
 
     func testMenuBarIconOpensDemoDashboard() {
@@ -46,15 +44,16 @@ final class PopoverUITests: XCTestCase {
         launch(language: "de")
         clickMenuBarIcon()
 
-        let quitButton = app.buttons["popover.quit"]
-        XCTAssertTrue(quitButton.waitForExistence(timeout: 5))
-        quitButton.click()
+        let moreMenu = app.descendants(matching: .any)["popover.more"].firstMatch
+        XCTAssertTrue(moreMenu.waitForExistence(timeout: 5))
+        moreMenu.click()
+        app.menuItems["Beenden"].firstMatch.click()
 
         XCTAssertTrue(app.wait(for: .notRunning, timeout: 5))
     }
 
     private func launch(language: String) {
-        app.launchArguments = ["-AppleLanguages", "(\(language))"]
+        app.launchArguments = ["-AppleLanguages", "(\(language))", "-isDemo", "YES"]
         app.launch()
     }
 

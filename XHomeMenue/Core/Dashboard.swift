@@ -1,0 +1,38 @@
+import Foundation
+
+/// A dashboard or one of its views, identified by its path (ADR 0013).
+struct Dashboard: Codable, Hashable, Identifiable, Sendable {
+    struct View: Codable, Hashable, Identifiable, Sendable {
+        let path: String
+        let title: String
+        var id: String { path }
+    }
+
+    static let defaultPath = "/lovelace"
+
+    let path: String
+    let title: String
+    let views: [View]
+    var id: String { path }
+}
+
+enum DashboardPath {
+    /// The path to remember for a URL, or `nil` if it isn't a dashboard or view.
+    static func remembered(_ url: URL, dashboards: [Dashboard]) -> String? {
+        let path = url.path()
+        return exists(path, in: dashboards) ? path : nil
+    }
+
+    /// Whether the path belongs to a known dashboard. Views aren't checked: dashboards can generate them.
+    static func exists(_ path: String, in dashboards: [Dashboard]) -> Bool {
+        guard let first = path.split(separator: "/").first else { return false }
+        return "/" + first == Dashboard.defaultPath || dashboards.contains { $0.path == "/" + first }
+    }
+
+    /// The path to open, and whether a saved dashboard no longer exists. An empty list means it isn't loaded yet.
+    static func start(saved: String?, dashboards: [Dashboard]) -> (path: String, isFallback: Bool) {
+        guard let saved else { return (Dashboard.defaultPath, false) }
+        guard dashboards.isEmpty || exists(saved, in: dashboards) else { return (Dashboard.defaultPath, true) }
+        return (saved, false)
+    }
+}

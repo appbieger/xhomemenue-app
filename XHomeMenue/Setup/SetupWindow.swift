@@ -1,0 +1,28 @@
+import AppKit
+import SwiftUI
+
+/// An AppKit window, because a SwiftUI `Window` scene would open at every launch on macOS 14.
+@MainActor
+final class SetupWindow {
+    private let model: SetupModel
+    private var window: NSWindow?
+
+    init(controller: DashboardController) {
+        model = SetupModel(controller: controller)
+        model.onFinish = { [weak self] in self?.window?.close() }
+    }
+
+    func show() {
+        let window = window ?? {
+            let window = NSWindow(contentViewController: NSHostingController(rootView: SetupView(model: model)))
+            window.styleMask = [.titled, .closable, .miniaturizable]
+            window.title = String(localized: "menuBar.title")
+            window.isReleasedWhenClosed = false
+            window.center()
+            return window
+        }()
+        self.window = window
+        NSApp.activate()
+        window.makeKeyAndOrderFront(nil)
+    }
+}
