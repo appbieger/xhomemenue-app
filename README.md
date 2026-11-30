@@ -23,7 +23,25 @@ The app doesn't rebuild your controls. It shows the real Home Assistant frontend
 Requires macOS 14 Sonoma or later.
 
 - **Mac App Store:** A signed build with automatic updates will be available as a paid download.
-- **Build from source:** Free. Clone this repository and build it with Xcode. Build instructions follow with the first version.
+- **Build from source:** Free. Clone this repository and build it with Xcode. See [Build from source](#build-from-source).
+
+## Build from source
+
+Requires Xcode 27. Open `XHomeMenue.xcodeproj`, select the **XHomeMenue** scheme, and press **Run**. The app appears in the menu bar, not in the Dock.
+
+### Tests
+
+Run all tests with **Product > Test** or:
+
+```sh
+xcodebuild test -project XHomeMenue.xcodeproj -scheme XHomeMenue -destination platform=macOS
+```
+
+Record new snapshot reference images only for intended UI changes, on the macOS version of the CI runner (see `.github/workflows/tests.yml`). The sandboxed app can't write them, so recording runs without entitlements. The test run reports a failure while recording:
+
+```sh
+TEST_RUNNER_SNAPSHOT_TESTING_RECORD=all xcodebuild test -project XHomeMenue.xcodeproj -scheme XHomeMenue -destination platform=macOS -only-testing:XHomeMenueSnapshotTests CODE_SIGN_ENTITLEMENTS=
+```
 
 ## Feedback
 
