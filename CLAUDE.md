@@ -22,7 +22,7 @@ Build only what the MVP in `docs/roadmap.md` lists. Put any extra idea in `IDEAS
 
 ## Tests
 
-- New or changed core logic comes with unit tests. Core logic: address switching, address normalization, connection error classification, certificate trust (ADR 0012), settings, dashboard URLs, injected CSS.
+- New or changed core logic comes with unit tests. Core logic: address switching, address normalization, connection error classification, certificate trust (ADR 0012), remembered dashboard path and runtime error detection (ADR 0013), settings, dashboard URLs, injected CSS.
 - Main flows have UI tests that run in demo mode.
 - The app's own views have snapshot tests in light and dark mode, German and English. Record new reference images only for intended UI changes and say so in the commit.
 - Run all tests before every commit. Don't commit with failing tests.

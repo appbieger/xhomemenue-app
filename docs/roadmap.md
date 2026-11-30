@@ -5,7 +5,8 @@
 - Menu bar icon. One click opens the popover, a click outside closes it.
 - Dashboard without the header and sidebar, content only.
 - First-run setup: enter the Home Assistant address and sign in once.
-- Pick the start dashboard from a list of the existing dashboards and views.
+- Dashboard picker in the popover header with all dashboards and views. The popover reopens on the last shown dashboard, or on a fixed one if the user prefers (see [ADR 0013](adr/0013-remember-dashboard-and-handle-runtime-errors.md)).
+- Defined states for runtime errors: expired sign-in, unreachable Home Assistant, deleted dashboard, blank page, crashed web content, unexpected page (see ADR 0013).
 - Three popover sizes: small, medium, and large.
 - The session persists, no repeated sign-in.
 - Launch at login.
