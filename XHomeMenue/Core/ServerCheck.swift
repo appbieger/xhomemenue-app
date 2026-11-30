@@ -1,9 +1,11 @@
 import Foundation
 
 /// Checks that an address answers and is Home Assistant.
-struct ServerCheck: Sendable {
+struct ServerCheck: @unchecked Sendable { // Metatypes are immutable.
     var trust = CertificateTrust()
     var timeout: TimeInterval = 10
+    /// Lets tests answer requests without a network.
+    var protocolClasses: [AnyClass]?
 
     /// Returns the address to use: the given one, or its HTTPS version if the server redirects there.
     func run(_ address: ServerAddress) async throws(ConnectionError) -> ServerAddress {
@@ -11,6 +13,7 @@ struct ServerCheck: Sendable {
         let configuration = URLSessionConfiguration.ephemeral
         configuration.timeoutIntervalForRequest = timeout
         configuration.timeoutIntervalForResource = timeout
+        if let protocolClasses { configuration.protocolClasses = protocolClasses }
         let session = URLSession(configuration: configuration, delegate: delegate, delegateQueue: nil)
         defer { session.finishTasksAndInvalidate() }
         do {

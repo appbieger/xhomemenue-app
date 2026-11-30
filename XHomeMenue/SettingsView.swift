@@ -163,8 +163,13 @@ enum WebSession {
         let store = WKWebsiteDataStore.default()
         let types = WKWebsiteDataStore.allWebsiteDataTypes()
         let records = await store.dataRecords(ofTypes: types).filter { record in
-            hosts.contains { $0 == record.displayName || $0.hasSuffix("." + record.displayName) }
+            hosts.contains { belongs($0, to: record.displayName) }
         }
         await store.removeData(ofTypes: types, for: records)
+    }
+
+    /// WebKit groups website data by registrable domain, for example `example.com` for `home.example.com`.
+    nonisolated static func belongs(_ host: String, to domain: String) -> Bool {
+        host == domain || host.hasSuffix("." + domain)
     }
 }

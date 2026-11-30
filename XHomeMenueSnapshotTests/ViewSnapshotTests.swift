@@ -24,6 +24,13 @@ final class ViewSnapshotTests: XCTestCase {
         try assertSnapshots(SetupView(model: SetupModel(controller: controller), isLoginItem: { false }))
     }
 
+    func testSetupFind() throws {
+        let model = SetupModel(controller: controller)
+        model.step = .find
+        model.discovery.showSample()
+        try assertSnapshots(SetupView(model: model, isLoginItem: { false }))
+    }
+
     func testSetupExternal() throws {
         let model = SetupModel(controller: controller)
         model.step = .external
