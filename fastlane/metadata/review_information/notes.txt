@@ -1,0 +1,5 @@
+XHome Menue is a menu bar app without a Dock icon. Click the house icon in the menu bar to open it.
+
+No server or account is needed for the review: choose "Try the demo" in the setup assistant or in the popover. The demo is part of the app and works offline.
+
+The app asks for local network access only to find Home Assistant on the user's own network.

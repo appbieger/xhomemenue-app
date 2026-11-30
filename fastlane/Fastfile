@@ -53,7 +53,7 @@ platform :mac do
         PROVISIONING_PROFILE_SPECIFIER: profile_uuid
       }.map { |key, value| "#{key}=#{value.shellescape}" }.join(" ")
     )
-    frame_screenshots
+    prepare_screenshots
     upload_to_app_store(
       api_key: api_key,
       platform: "osx",
@@ -66,7 +66,7 @@ platform :mac do
   end
 
   desc "Place the user guide screenshots on a canvas in an App Store size."
-  lane :frame_screenshots do
+  lane :prepare_screenshots do
     { "de-DE" => "de", "en-US" => "en" }.each do |locale, language|
       target = File.join(Dir.pwd, "screenshots", locale)
       FileUtils.mkdir_p(target)
