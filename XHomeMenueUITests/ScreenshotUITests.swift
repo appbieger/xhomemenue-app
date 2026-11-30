@@ -48,8 +48,8 @@ final class ScreenshotUITests: XCTestCase {
             _ = self.openPopover(app).waitForExistence(timeout: 5)
             app.descendants(matching: .any)["popover.settings"].firstMatch.click()
             _ = app.windows.firstMatch.waitForExistence(timeout: 5)
-            // Closes the popover, which would cover the settings on a small screen.
-            app.menuBars.statusItems.firstMatch.click()
+            // A click into the window closes the popover, which would cover the settings on a small screen.
+            app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.03)).click()
             return app.windows.firstMatch
         }
         capture("09-error-unreachable", openPopover)
