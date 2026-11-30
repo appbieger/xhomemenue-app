@@ -355,6 +355,54 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
   var SOLAR = 1600;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* Language: German by default, English with ?lang=en. The app passes its own UI language. */
+  var LANG = (new URLSearchParams(location.search).get('lang') || 'de').toLowerCase().indexOf('en') === 0 ? 'en' : 'de';
+  var EN = LANG === 'en';
+  var LOCALE = EN ? 'en-US' : 'de-DE';
+  var DICT = {
+    'XHome Menue Demo': 'XHome Menue Demo', 'Zuhause': 'Home', 'Demo zurücksetzen': 'Reset demo', 'Übersicht': 'Overview',
+    'Außen 4,2 °C': 'Outside 4.2 °C', '81 %': '81%', 'Jemand zu Hause': 'Someone home',
+    'Wohnzimmer': 'Living room', '22,4 °C · 48 %': '22.4 °C · 48%', 'Stehlampe': 'Floor lamp',
+    'Stehlampe umschalten': 'Toggle floor lamp', 'Helligkeit Stehlampe': 'Floor lamp brightness',
+    'Deckenspots': 'Ceiling spots', 'Rollo Terrasse': 'Patio blind', 'Rollo Terrasse öffnen': 'Open patio blind',
+    'Rollo Terrasse anhalten': 'Stop patio blind', 'Rollo Terrasse schließen': 'Close patio blind',
+    'Filmabend': 'Movie night', 'Szene aktivieren': 'Activate scene',
+    'Küche': 'Kitchen', '21,1 °C': '21.1 °C', 'Arbeitsplatte': 'Countertop', 'Kaffeemaschine': 'Coffee maker',
+    'Dunstabzug': 'Range hood', 'Dunstabzug umschalten': 'Toggle range hood', 'Stufe Dunstabzug': 'Range hood speed',
+    'Stufe 1': 'Speed 1', 'Stufe 2': 'Speed 2', 'Stufe 3': 'Speed 3',
+    'Kühlschrank': 'Fridge', 'Geschlossen · 5 °C': 'Closed · 5 °C', 'Wassermelder': 'Water sensor', 'Trocken': 'Dry',
+    'Arbeitszimmer': 'Office', 'Schreibtisch': 'Desk', 'Schreibtischlampe umschalten': 'Toggle desk lamp',
+    'Helligkeit Schreibtisch': 'Desk lamp brightness', 'Ventilator': 'Fan', 'Ventilator umschalten': 'Toggle fan',
+    'Stufe Ventilator': 'Fan speed', 'Heizung': 'Heating', 'Zieltemperatur senken': 'Lower target temperature',
+    'Zieltemperatur erhöhen': 'Raise target temperature', 'Raffstore': 'Venetian blind',
+    'Raffstore öffnen': 'Open venetian blind', 'Raffstore anhalten': 'Stop venetian blind', 'Raffstore schließen': 'Close venetian blind',
+    'Energie': 'Energy', 'Hausverbrauch': 'Home usage', '1,6 kW': '1.6 kW', 'Netz': 'Grid', 'Auto': 'Car',
+    'Ausgesteckt · 78 %': 'Unplugged · 78%', 'Eingang': 'Entrance',
+    'Kamera Einfahrt, simuliertes Livebild': 'Driveway camera, simulated live view',
+    'Haustür': 'Front door', 'Außenlicht': 'Outdoor light',
+    'Demo-Modus: Alle Geräte sind simuliert. Es werden keine echten Geräte geschaltet.': 'Demo mode: All devices are simulated. No real devices are controlled.',
+    'An': 'On', 'Aus': 'Off', 'An · heizt auf': 'On · heating up', 'Stufe': 'Speed',
+    'Öffnet': 'Opening', 'Schließt': 'Closing', 'Geschlossen': 'Closed', 'Geöffnet': 'Open',
+    'Heizt': 'Heating', 'Leerlauf': 'Idle', 'Verriegelt': 'Locked', 'Entriegelt': 'Unlocked',
+    'Alles zu': 'All closed', 'Tür offen': 'Door open', 'Netzbezug': 'From grid', 'Einspeisung': 'To grid',
+    'Haustür verriegelt': 'Front door locked', 'Haustür entriegelt': 'Front door unlocked',
+    'Szene Filmabend aktiviert': 'Movie night scene activated', 'Demo zurückgesetzt': 'Demo reset', 'EINFAHRT': 'DRIVEWAY'
+  };
+  function t(text) { return EN && DICT[text] ? DICT[text] : text; }
+  function pct(n) { return EN ? n + '%' : n + ' %'; }
+  function translatePage() {
+    document.documentElement.lang = LANG;
+    if (!EN) return;
+    document.title = t(document.title);
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    var node;
+    while ((node = walker.nextNode())) {
+      var key = node.nodeValue.trim();
+      if (key && DICT[key]) node.nodeValue = node.nodeValue.replace(key, DICT[key]);
+    }
+    qa('[aria-label]').forEach(function (el) { el.setAttribute('aria-label', t(el.getAttribute('aria-label'))); });
+  }
+
   function q(sel) { return document.querySelector(sel); }
   function qa(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
   function setText(key, text) { qa('[data-state="' + key + '"]').forEach(function (el) { el.textContent = text; }); }
@@ -365,7 +413,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
     if (on) t.classList.add(cls);
     qa('[data-toggle="' + key + '"]').forEach(function (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
   }
-  function de(n, d) { return n.toLocaleString('de-DE', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  function de(n, d) { return n.toLocaleString(LOCALE, { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
   function watts(w) { return Math.abs(w) >= 1000 ? de(w / 1000, 2) + ' kW' : de(w) + ' W'; }
 
   function power() {
@@ -384,10 +432,10 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
   }
 
   function coverText(c) {
-    if (c.pos !== c.target) return (c.target > c.pos ? 'Öffnet' : 'Schließt') + ' · ' + c.pos + ' %';
-    if (c.pos === 0) return 'Geschlossen';
-    if (c.pos === 100) return 'Geöffnet';
-    return 'Geöffnet · ' + c.pos + ' %';
+    if (c.pos !== c.target) return t(c.target > c.pos ? 'Öffnet' : 'Schließt') + ' · ' + pct(c.pos);
+    if (c.pos === 0) return t('Geschlossen');
+    if (c.pos === 100) return t('Geöffnet');
+    return t('Geöffnet') + ' · ' + pct(c.pos);
   }
 
   function slider(key) {
@@ -401,18 +449,18 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
     ['stehlampe', 'schreibtisch'].forEach(function (k) {
       var st = s[k];
       mark(k, 'on-light', st.on);
-      setText(k, st.on ? 'An · ' + st.bri + ' %' : 'Aus');
+      setText(k, st.on ? t('An') + ' · ' + pct(st.bri) : t('Aus'));
       slider(k);
     });
     ['spots', 'arbeitsplatte', 'aussen'].forEach(function (k) {
-      mark(k, 'on-light', s[k].on); setText(k, s[k].on ? 'An' : 'Aus');
+      mark(k, 'on-light', s[k].on); setText(k, s[k].on ? t('An') : t('Aus'));
     });
-    mark('kaffee', 'on-heat', s.kaffee.on); setText('kaffee', s.kaffee.on ? 'An · heizt auf' : 'Aus');
+    mark('kaffee', 'on-heat', s.kaffee.on); setText('kaffee', s.kaffee.on ? t('An · heizt auf') : t('Aus'));
 
     ['haube', 'ventilator'].forEach(function (k) {
       var st = s[k];
       mark(k, 'on-fan', st.on);
-      setText(k, st.on ? 'Stufe ' + st.level : 'Aus');
+      setText(k, st.on ? t('Stufe') + ' ' + st.level : t('Aus'));
       var ic = tile(k).querySelector('.ic');
       ic.classList.toggle('spin', st.on && !reduce);
       ic.style.setProperty('--spin', [0, 1.6, 0.9, 0.45][st.level] + 's');
@@ -427,20 +475,20 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 
     var h = s.heizung, heating = h.target > h.current + 0.05;
     mark('heizung', 'on-heat', heating);
-    setText('heizung', (heating ? 'Heizt' : 'Leerlauf') + ' · ' + de(h.current, 1) + ' °C');
+    setText('heizung', t(heating ? 'Heizt' : 'Leerlauf') + ' · ' + de(h.current, 1) + ' °C');
     setText('heizTarget', de(h.target, 1) + ' °C');
     setText('bueroTemp', de(h.current, 1) + ' °C');
 
     mark('tuer', 'on-good', s.tuer.locked);
-    setText('tuer', s.tuer.locked ? 'Verriegelt' : 'Entriegelt');
+    setText('tuer', t(s.tuer.locked ? 'Verriegelt' : 'Entriegelt'));
     var shackle = q('[data-lock-shackle]');
     shackle.setAttribute('d', s.tuer.locked ? 'M8 11V7a4 4 0 0 1 8 0v4' : 'M8 11V7a4 4 0 0 1 7.5-2');
-    setText('eingangInfo', s.tuer.locked ? 'Alles zu' : 'Tür offen');
+    setText('eingangInfo', t(s.tuer.locked ? 'Alles zu' : 'Tür offen'));
 
     var w = power(), grid = w - SOLAR;
     setText('verbrauch', watts(w));
     q('#badge-power').textContent = watts(w);
-    setText('netzName', grid >= 0 ? 'Netzbezug' : 'Einspeisung');
+    setText('netzName', t(grid >= 0 ? 'Netzbezug' : 'Einspeisung'));
     setText('netz', watts(Math.abs(grid)));
     mark('netz', grid >= 0 ? 'on-heat' : 'on-good', true);
   }
@@ -467,7 +515,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
     var b = e.target.closest('button'); if (!b) return;
     var k;
     if ((k = b.dataset.toggle)) {
-      if (k === 'tuer') { s.tuer.locked = !s.tuer.locked; toast(s.tuer.locked ? 'Haustür verriegelt' : 'Haustür entriegelt'); }
+      if (k === 'tuer') { s.tuer.locked = !s.tuer.locked; toast(t(s.tuer.locked ? 'Haustür verriegelt' : 'Haustür entriegelt')); }
       else { s[k].on = !s[k].on; }
       sync(); return;
     }
@@ -485,11 +533,11 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
       s.rolloWohn.target = 0; moveCover('rolloWohn');
       var t = tile('filmabend'); t.classList.add('on-scene', 'flash');
       setTimeout(function () { t.classList.remove('flash', 'on-scene'); }, 1200);
-      sync(); toast('Szene Filmabend aktiviert'); return;
+      sync(); toast(t('Szene Filmabend aktiviert')); return;
     }
     if (b.id === 'reset') {
       Object.keys(moving).forEach(function (m) { clearInterval(moving[m]); moving[m] = null; });
-      s = JSON.parse(JSON.stringify(DEFAULTS)); sync(); toast('Demo zurückgesetzt');
+      s = JSON.parse(JSON.stringify(DEFAULTS)); sync(); toast(t('Demo zurückgesetzt'));
     }
   });
 
@@ -531,12 +579,12 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
     }
     var d = window.devicePixelRatio || 1, now = new Date();
     ctx.font = '600 ' + 11 * d + 'px -apple-system, sans-serif'; ctx.fillStyle = 'rgba(230,235,241,0.9)';
-    ctx.fillText('EINFAHRT  ' + now.toLocaleDateString('de-DE') + '  ' + now.toLocaleTimeString('de-DE'), 10 * d, 18 * d);
+    ctx.fillText(t('EINFAHRT') + '  ' + now.toLocaleDateString(LOCALE) + '  ' + now.toLocaleTimeString(LOCALE), 10 * d, 18 * d);
   }
   sizeCam(); window.addEventListener('resize', function () { sizeCam(); drawCam(); });
   setInterval(drawCam, reduce ? 1000 : 120);
 
-  sync(); drawCam();
+  translatePage(); sync(); drawCam();
 })();
 </script>
 
