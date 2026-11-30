@@ -1,0 +1,81 @@
+# XHome Menue user guide
+
+XHome Menue shows your Home Assistant dashboard in the macOS menu bar. Requires macOS 14 Sonoma or later.
+
+> The screenshots in this guide are generated automatically by the UI tests in demo mode (see [ADR 0015](adr/0015-user-guide-with-generated-screenshots.md)). Until a screen is built, its image is missing.
+
+[Deutsche Version](benutzerhandbuch.md)
+
+## Open your dashboard
+
+Click the house icon in the menu bar. The popover opens with your dashboard. Click anywhere outside the popover to close it.
+
+![Popover with the demo dashboard](screenshots/en-light/01-popover.png)
+
+## Set up the app
+
+When you start XHome Menue for the first time, the setup assistant opens. Use **Back** and **Continue** to move between steps. You can close the assistant at any time and reopen it in **Settings**.
+
+1. **Welcome:** Read what the app does. Choose **Continue**, or **Try the demo** to explore a sample home without a server.
+
+   ![Welcome step](screenshots/en-light/02-setup-welcome.png)
+
+2. **Find Home Assistant:** The app lists the Home Assistant instances on your network. Select yours, or choose **Enter address manually**. macOS asks once for access to your local network.
+
+   ![Found instances](screenshots/en-light/03-setup-find.png)
+
+3. **Certificate:** This step appears only if your Home Assistant uses a self-signed certificate. Check the fingerprint and choose **Trust this certificate**.
+
+   ![Certificate trust dialog](screenshots/en-light/04-setup-certificate.png)
+
+4. **Sign in:** Sign in on the regular Home Assistant page.
+5. **Away from home:** Optionally enter your external address, for example from Home Assistant Cloud. Choose **Skip** if you only use the app at home.
+6. **Choose a dashboard:** Select the dashboard that opens from the menu bar.
+
+   ![Dashboard choice](screenshots/en-light/05-setup-dashboard.png)
+
+7. **Done:** Turn on **Launch at login** if you like. The popover opens.
+
+   ![Done step](screenshots/en-light/06-setup-done.png)
+
+## Switch dashboards
+
+Choose a dashboard or view from the picker at the top of the popover. Next time you open the popover, it shows the dashboard you used last. To always start on the same dashboard, change **When opening, show** in **Settings**.
+
+![Dashboard picker](screenshots/en-light/07-dashboard-picker.png)
+
+## Settings
+
+Open **Settings** with the gear button in the popover header.
+
+- **Local address** and **External address:** The app uses the local address at home and the external address everywhere else.
+- **When opening, show:** **Last shown dashboard** or **Always this dashboard**.
+- **Popover size:** **Small**, **Medium**, or **Large**.
+- **Launch at login**
+- **Trusted certificates:** Review and remove certificates you trusted.
+- **Sign out**
+
+![Settings](screenshots/en-light/08-settings.png)
+
+## When something goes wrong
+
+The app tells you what happened and what to do next.
+
+| Message | What to do |
+| --- | --- |
+| Home Assistant isn't reachable | Check that Home Assistant runs and your Mac is online. The app retries automatically. |
+| Sign-in expired | Choose **Sign in again**. |
+| This isn't your Home Assistant | You may be on a network with its own login page, for example in a hotel. Open **Settings** to check the address. |
+| The dashboard doesn't load | Choose **Reload**. |
+
+![Home Assistant isn't reachable](screenshots/en-light/09-error-unreachable.png)
+
+![Sign-in expired](screenshots/en-light/10-error-sign-in-expired.png)
+
+If nothing is set up yet, the popover offers **Open Settings** and **Try the demo**.
+
+![Empty state](screenshots/en-light/11-empty-state.png)
+
+## Get help
+
+Ask questions in [GitHub Discussions](https://github.com/appbieger/xhomemenue-app/discussions). Report bugs with **Give feedback** in the app or in [GitHub Issues](https://github.com/appbieger/xhomemenue-app/issues).

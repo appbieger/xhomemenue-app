@@ -43,4 +43,5 @@ Build only what the MVP in `docs/roadmap.md` lists. Put any extra idea in `IDEAS
 - Ask before anything that costs money.
 - Don't publish anything and don't upload to App Store Connect or TestFlight without approval.
 - Test against the developer's own Home Assistant, with test addresses kept out of the repository.
+- Every user-visible change updates `docs/user-guide.md` and `docs/benutzerhandbuch.md` in the same commit, and the screens in `ScreenshotUITests` (ADR 0015).
 - End every session with a short summary: what you built and how to try it.

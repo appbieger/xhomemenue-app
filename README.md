@@ -51,6 +51,7 @@ Report bugs and request features in [GitHub Issues](https://github.com/appbieger
 
 ## Documentation
 
+- [User guide](docs/user-guide.md) · [Benutzerhandbuch](docs/benutzerhandbuch.md)
 - [Roadmap](docs/roadmap.md)
 - [Architecture](docs/architecture.md)
 - [Architecture decision records](docs/adr/)
