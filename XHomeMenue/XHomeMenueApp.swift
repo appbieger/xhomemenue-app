@@ -6,7 +6,7 @@ struct XHomeMenueApp: App {
         url: DashboardURL.current(environment: ProcessInfo.processInfo.environment))
 
     var body: some Scene {
-        MenuBarExtra("menuBar.title", systemImage: "house.fill") {
+        MenuBarExtra("menuBar.title", image: "MenuBarIcon") {
             PopoverView {
                 DashboardWebView(model: dashboard)
             }
