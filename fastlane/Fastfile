@@ -21,6 +21,12 @@ platform :mac do
         keychain_password: ENV["MATCH_KEYCHAIN_PASSWORD"]
       )
     end
+    # A failed import doesn't stop import_certificate.
+    identities = sh("security", "find-identity", "-v", log: false)
+    ["Apple Distribution", "3rd Party Mac Developer Installer"].each do |name|
+      UI.user_error!("The certificate \"#{name}\" wasn't imported. Check the secrets.") unless identities.include?(name)
+    end
+
     profile = File.join(Dir.tmpdir, "app.provisionprofile")
     File.binwrite(profile, ENV.fetch("PROVISIONING_PROFILE").unpack1("m"))
     install_provisioning_profile(path: profile)
@@ -33,6 +39,9 @@ platform :mac do
       export_method: "app-store",
       export_options: {
         signingStyle: "manual",
+        # Without these, Xcode picks the installer certificate for the app.
+        signingCertificate: "Apple Distribution",
+        installerSigningCertificate: "3rd Party Mac Developer Installer",
         provisioningProfiles: { "com.appbieger.XHome-Menue" => profile_uuid }
       },
       xcargs: {
