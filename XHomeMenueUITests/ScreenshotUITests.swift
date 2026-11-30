@@ -39,17 +39,17 @@ final class ScreenshotUITests: XCTestCase {
         capture("06-setup-done", setup)
         capture("07-dashboard-picker") { app in
             let popover = self.openPopover(app)
-            _ = popover.waitForExistence(timeout: 5)
-            app.descendants(matching: .any)["popover.dashboardPicker"].firstMatch.click()
+            let picker = app.descendants(matching: .any)["popover.dashboardPicker"].firstMatch
+            XCTAssertTrue(picker.waitForExistence(timeout: 15))
             self.waitForDrawing()
+            picker.click()
             return popover
         }
         capture("08-settings") { app in
-            _ = self.openPopover(app).waitForExistence(timeout: 5)
-            app.descendants(matching: .any)["popover.settings"].firstMatch.click()
-            _ = app.windows.firstMatch.waitForExistence(timeout: 5)
-            // A click into the window closes the popover, which would cover the settings on a small screen.
-            app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.03)).click()
+            _ = self.openPopover(app)
+            let gear = app.descendants(matching: .any)["popover.settings"].firstMatch
+            XCTAssertTrue(gear.waitForExistence(timeout: 15))
+            gear.click()
             return app.windows.firstMatch
         }
         capture("09-error-unreachable", openPopover)
@@ -57,7 +57,7 @@ final class ScreenshotUITests: XCTestCase {
         capture("11-empty-state", openPopover)
     }
 
-    /// The web view draws its first frame late on the CI runner.
+    /// The app needs a moment to draw the web view, see `ScreenshotMode.drawWebView`.
     private func waitForDrawing() {
         Thread.sleep(forTimeInterval: 3)
     }

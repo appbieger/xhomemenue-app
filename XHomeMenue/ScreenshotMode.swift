@@ -35,6 +35,8 @@ enum ScreenshotMode {
         case "dark": NSApp.appearance = NSAppearance(named: .darkAqua)
         default: break
         }
+        hidePopoverBehindSettings()
+        drawWebView(of: controller)
         switch screen {
         case "setup-welcome": showSetup()
         case "setup-find":
@@ -59,6 +61,34 @@ enum ScreenshotMode {
         case "error-sign-in-expired": controller.force(.failed(.signInExpired), connection: .local)
         case "dashboard-picker", "settings": controller.force(.showing, connection: .local)
         default: break
+        }
+    }
+
+    /// The popover would cover the settings on the small screen of the CI runner.
+    private static func hidePopoverBehindSettings() {
+        guard screen == "settings" else { return }
+        NotificationCenter.default.addObserver(
+            forName: NSWindow.didBecomeKeyNotification, object: nil, queue: .main
+        ) { _ in
+            MainActor.assumeIsolated {
+                guard let window = NSApp.keyWindow, !(window is NSPanel) else { return }
+                NSApp.windows.filter { $0 is NSPanel }.forEach { $0.orderOut(nil) }
+            }
+        }
+    }
+
+    /// The CI runner doesn't composite web content, so a snapshot of the page covers the web view.
+    private static func drawWebView(of controller: DashboardController) {
+        guard screen == "popover" || screen == "dashboard-picker" else { return }
+        Task {
+            while controller.webView.window == nil || controller.webView.isLoading {
+                try? await Task.sleep(for: .milliseconds(200))
+            }
+            try? await Task.sleep(for: .seconds(1))
+            guard let image = try? await controller.webView.takeSnapshot(configuration: nil) else { return }
+            let view = NSImageView(image: image)
+            view.frame = controller.webView.bounds
+            controller.webView.addSubview(view)
         }
     }
 }
