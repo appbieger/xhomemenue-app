@@ -20,6 +20,14 @@ Build only what the MVP in `docs/roadmap.md` lists. Put any extra idea in `IDEAS
 - Credentials live in the Keychain, never in files or the repository.
 - No tracking and no analytics. Data goes only to the user's own Home Assistant.
 
+## Tests
+
+- New or changed core logic comes with unit tests. Core logic: address switching, settings, dashboard URLs, injected CSS.
+- Main flows have UI tests that run in demo mode.
+- The app's own views have snapshot tests in light and dark mode, German and English. Record new reference images only for intended UI changes and say so in the commit.
+- Run all tests before every commit. Don't commit with failing tests.
+- No fixed coverage percentage, but coverage of the core logic must not drop (see ADR 0011).
+
 ## Architecture decisions
 
 - Write an ADR in `docs/adr/` before any change to architecture, dependencies, security, or distribution. Use `docs/adr/template.md`.

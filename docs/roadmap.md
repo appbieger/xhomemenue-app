@@ -35,7 +35,8 @@
 ## Build order
 
 1. Create the Xcode project: SwiftUI app with `MenuBarExtra`, no Dock icon.
-2. Build the popover with a `WKWebView` that loads a fixed dashboard URL.
+2. Set up the test targets and a GitHub Actions workflow that runs all tests with coverage on every push (see [ADR 0011](adr/0011-automated-tests-coverage-and-snapshots.md)).
+3. Build the popover with a `WKWebView` that loads a fixed dashboard URL.
 3. Hide the header and sidebar with injected CSS.
 4. Add the settings window for address, start dashboard, and popover size.
 5. Load the dashboard list through the Home Assistant API.
