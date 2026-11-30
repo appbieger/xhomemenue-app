@@ -57,7 +57,17 @@ final class DashboardController: NSObject {
 
     // MARK: Opening
 
-    /// Called when the popover opens and when the network changes.
+    /// Called every time the popover opens.
+    func popoverDidOpen() {
+        // "Always this dashboard" means every time, not only after a launch.
+        if settings.openMode == .fixed, let path = settings.fixedPath, isReady, !allowsSignIn, state == .showing,
+           !DashboardPath.shows(path, in: currentPath) {
+            show(path: path)
+        }
+        open()
+    }
+
+    /// Checks the connection and loads the dashboard if needed.
     func open() {
         guard !isForced else { return }
         startMonitoringNetwork()
@@ -78,6 +88,9 @@ final class DashboardController: NSObject {
         showsDemo = false
         allowsSignIn = false
         connection = nil
+        currentPath = nil
+        isReady = false
+        showsFallbackNotice = false
         open()
     }
 
@@ -144,6 +157,7 @@ final class DashboardController: NSObject {
             load(path.map { choice.address.url(path: $0) } ?? startURL(choice.address))
         } catch {
             guard !Task.isCancelled else { return }
+            connection = nil
             fail(RuntimeError(error))
         }
     }

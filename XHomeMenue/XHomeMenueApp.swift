@@ -7,7 +7,7 @@ struct XHomeMenueApp: App {
     var body: some Scene {
         MenuBarExtra {
             PopoverView(controller: delegate.controller, openSetup: delegate.openSetup)
-                .background(WindowVisibility { delegate.controller.open() })
+                .background(WindowVisibility { delegate.controller.popoverDidOpen() })
         } label: {
             // The label gives VoiceOver the app name instead of the image name.
             Image("MenuBarIcon", label: Text("menuBar.title"))

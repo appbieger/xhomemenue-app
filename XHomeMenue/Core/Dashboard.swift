@@ -29,6 +29,12 @@ enum DashboardPath {
         return "/" + first == Dashboard.defaultPath || dashboards.contains { $0.path == "/" + first }
     }
 
+    /// Whether the shown path is the given dashboard or one of its views.
+    static func shows(_ path: String, in shown: String?) -> Bool {
+        guard let shown else { return false }
+        return shown == path || shown.hasPrefix(path + "/")
+    }
+
     /// The path to open, and whether a saved dashboard no longer exists. An empty list means it isn't loaded yet.
     static func start(saved: String?, dashboards: [Dashboard]) -> (path: String, isFallback: Bool) {
         guard let saved else { return (Dashboard.defaultPath, false) }

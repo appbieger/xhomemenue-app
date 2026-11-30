@@ -31,6 +31,14 @@ struct DashboardPathTests {
         #expect(DashboardPath.start(saved: "/dashboard-old/0", dashboards: []) == ("/dashboard-old/0", false))
     }
 
+    @Test(arguments: [
+        ("/a-b", "/a-b", true), ("/a-b", "/a-b/0", true), ("/a-b", "/a-bc", false), ("/a-b/0", "/a-b/1", false),
+        ("/a-b", nil, false),
+    ])
+    func recognizesShownDashboard(path: String, shown: String?, expected: Bool) {
+        #expect(DashboardPath.shows(path, in: shown) == expected)
+    }
+
     @Test func opensDefaultWithoutSavedDashboard() {
         #expect(DashboardPath.start(saved: nil, dashboards: dashboards) == ("/lovelace", false))
     }
