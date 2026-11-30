@@ -4,11 +4,16 @@ import Testing
 
 struct DashboardURLTests {
     @Test func demoIsBundled() {
-        #expect(FileManager.default.fileExists(atPath: DashboardURL.demo.path()))
+        #expect(FileManager.default.fileExists(atPath: DashboardURL.demo().path()))
+    }
+
+    @Test(arguments: [("de", "lang=de"), ("en", "lang=en"), ("fr", "lang=en"), (nil, "lang=en")] as [(String?, String)])
+    func demoUsesLanguage(language: String?, query: String) {
+        #expect(DashboardURL.demo(language: language).query() == query)
     }
 
     @Test func usesDemoWithoutOverride() {
-        #expect(DashboardURL.current(environment: [:]) == DashboardURL.demo)
+        #expect(DashboardURL.current(environment: [:]) == DashboardURL.demo())
     }
 
     @Test(arguments: ["https://ha.example.com/lovelace/0", "http://ha.local:8123/"])
@@ -18,6 +23,6 @@ struct DashboardURLTests {
 
     @Test(arguments: ["", "ha.example.com", "https://", "file:///etc/hosts", "javascript:alert(1)"])
     func usesDemoForInvalidOverride(address: String) {
-        #expect(DashboardURL.current(environment: [DashboardURL.environmentKey: address]) == DashboardURL.demo)
+        #expect(DashboardURL.current(environment: [DashboardURL.environmentKey: address]) == DashboardURL.demo())
     }
 }
