@@ -42,6 +42,7 @@
 6. Persist sign-in and session, add launch at login.
 7. Add the internal/external switch and the demo dashboard.
 8. Set up sandbox and entitlements for the App Store, test with TestFlight.
+9. Automate the release: App Store texts in `fastlane/metadata/`, screenshots from UI tests in demo mode, build and upload with fastlane in GitHub Actions (see [ADR 0009](adr/0009-automate-release-with-fastlane.md)).
 
 ## Known risks
 
