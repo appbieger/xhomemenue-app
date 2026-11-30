@@ -37,7 +37,7 @@ struct SetupView: View {
         switch model.step {
         case .welcome:
             VStack(spacing: 16) {
-                Image(nsImage: NSApp.applicationIconImage)
+                Image("SetupIcon")
                     .resizable()
                     .frame(width: 128, height: 128)
                     .accessibilityHidden(true)

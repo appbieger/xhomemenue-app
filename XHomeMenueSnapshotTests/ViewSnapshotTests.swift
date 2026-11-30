@@ -51,7 +51,10 @@ final class ViewSnapshotTests: XCTestCase {
                 view.appearance = NSAppearance(named: appearance)
                 view.frame.size = view.fittingSize
 
-                assertSnapshot(of: try render(view), as: .image, named: "\(language)-\(name)", testName: testName)
+                // System controls such as switches render slightly differently on the CI runner's 1x display.
+                assertSnapshot(
+                    of: try render(view), as: .image(precision: 0.999), named: "\(language)-\(name)",
+                    testName: testName)
             }
         }
     }

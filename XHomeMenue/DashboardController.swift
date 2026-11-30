@@ -24,6 +24,7 @@ final class DashboardController: NSObject {
     @ObservationIgnored let settings: AppSettings
     @ObservationIgnored let trust: CertificateTrust
     @ObservationIgnored private var server: ServerAddress?
+    @ObservationIgnored private var isForced = false
     @ObservationIgnored private var showsDemo = false
     @ObservationIgnored private var allowsSignIn = false
     @ObservationIgnored private var hasReloadedAfterCrash = false
@@ -56,6 +57,7 @@ final class DashboardController: NSObject {
 
     /// Called when the popover opens and when the network changes.
     func open() {
+        guard !isForced else { return }
         startMonitoringNetwork()
         retryTask?.cancel()
         guard openTask == nil else { return }
@@ -99,6 +101,20 @@ final class DashboardController: NSObject {
         trust.trust(issue)
         restart()
     }
+
+    #if DEBUG
+    /// Shows a state without a server, for the screenshots of the user guide.
+    func force(_ state: State, connection: ConnectionKind? = nil) {
+        self.state = state
+        self.connection = connection
+        currentPath = Dashboard.defaultPath
+        isForced = true
+        if state == .showing {
+            let url = DemoDashboard.url()
+            webView.loadFileURL(url, allowingReadAccessTo: url.deletingLastPathComponent())
+        }
+    }
+    #endif
 
     private func openNow() async {
         if settings.isDemo { return openDemo() }

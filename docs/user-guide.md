@@ -20,7 +20,7 @@ When you start XHome Menue for the first time, the setup assistant opens. Use **
 
    ![Welcome step](screenshots/en-light/02-setup-welcome.png)
 
-2. **Find Home Assistant:** The app lists the Home Assistant instances on your network. Select yours, or choose **Enter address manually**. macOS asks once for access to your local network.
+2. **Find Home Assistant:** The app lists the Home Assistant instances on your network. Select yours, or enter the address below the list. macOS asks once for access to your local network.
 
    ![Found instances](screenshots/en-light/03-setup-find.png)
 
@@ -34,7 +34,7 @@ When you start XHome Menue for the first time, the setup assistant opens. Use **
 
    ![Dashboard choice](screenshots/en-light/05-setup-dashboard.png)
 
-7. **Done:** Turn on **Launch at login** if you like. The popover opens.
+7. **Done:** Turn on **Launch at login** if you like. Then click the icon in the menu bar.
 
    ![Done step](screenshots/en-light/06-setup-done.png)
 

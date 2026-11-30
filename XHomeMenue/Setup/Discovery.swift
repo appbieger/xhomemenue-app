@@ -14,11 +14,12 @@ final class Discovery {
 
     private(set) var instances: [Instance] = []
     private(set) var foundNothing = false
+    @ObservationIgnored private var isSample = false
     @ObservationIgnored private var browser: NWBrowser?
     @ObservationIgnored private var timeout: Task<Void, Never>?
 
     func start() {
-        guard browser == nil else { return }
+        guard browser == nil, !isSample else { return }
         foundNothing = false
         let browser = NWBrowser(for: .bonjourWithTXTRecord(type: "_home-assistant._tcp", domain: nil), using: .tcp)
         browser.browseResultsChangedHandler = { [weak self] results, _ in
@@ -39,6 +40,17 @@ final class Discovery {
             if !Task.isCancelled { foundNothing = instances.isEmpty }
         }
     }
+
+    #if DEBUG
+    /// For the screenshots of the user guide.
+    func showSample() {
+        instances = [
+            Instance(name: "Home", address: "http://homeassistant.local:8123"),
+            Instance(name: "Office", address: "http://192.168.1.20:8123"),
+        ]
+        isSample = true
+    }
+    #endif
 
     func stop() {
         browser?.cancel()

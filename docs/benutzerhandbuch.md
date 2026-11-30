@@ -20,7 +20,7 @@ Beim ersten Start öffnet sich der Einrichtungsassistent. Mit **Zurück** und **
 
    ![Schritt Willkommen](screenshots/de-light/02-setup-welcome.png)
 
-2. **Home Assistant finden:** Die App listet die Home-Assistant-Instanzen in deinem Netzwerk. Wähle deine aus oder wähle **Adresse manuell eingeben**. macOS fragt einmal nach dem Zugriff auf dein lokales Netzwerk.
+2. **Home Assistant finden:** Die App listet die Home-Assistant-Instanzen in deinem Netzwerk. Wähle deine aus oder gib die Adresse unter der Liste ein. macOS fragt einmal nach dem Zugriff auf dein lokales Netzwerk.
 
    ![Gefundene Instanzen](screenshots/de-light/03-setup-find.png)
 
@@ -34,7 +34,7 @@ Beim ersten Start öffnet sich der Einrichtungsassistent. Mit **Zurück** und **
 
    ![Dashboard wählen](screenshots/de-light/05-setup-dashboard.png)
 
-7. **Fertig:** Schalte bei Bedarf **Beim Anmelden starten** ein. Das Popover öffnet sich.
+7. **Fertig:** Schalte bei Bedarf **Beim Anmelden starten** ein. Klicke danach auf das Symbol in der Menüleiste.
 
    ![Schritt Fertig](screenshots/de-light/06-setup-done.png)
 

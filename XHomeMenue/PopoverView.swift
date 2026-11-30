@@ -34,6 +34,7 @@ struct PopoverView: View {
             .disabled(settings.isDemo || controller.state != .showing)
             SettingsLink { Label("popover.settings", systemImage: "gearshape") }
                 .simultaneousGesture(TapGesture().onEnded { NSApp.activate() })
+                .accessibilityIdentifier("popover.settings")
             Menu("popover.more", systemImage: "ellipsis.circle") {
                 Button("popover.feedback") { NSWorkspace.shared.open(Feedback.url()) }
                 Divider()
@@ -68,6 +69,7 @@ struct PopoverView: View {
         .fixedSize()
         .disabled(settings.dashboards.isEmpty)
         .accessibilityLabel(Text("popover.dashboard"))
+        .accessibilityIdentifier("popover.dashboardPicker")
     }
 
     @ViewBuilder private var content: some View {

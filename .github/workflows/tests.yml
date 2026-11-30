@@ -40,9 +40,39 @@ jobs:
               | ., (.files | sort_by(.path) | .[])
               | "| \(if .files then "**\(.name)**" else .name end) | \(.lineCoverage * 1000 | round / 10)% | \(.coveredLines)/\(.executableLines) |"'
           } >> "$GITHUB_STEP_SUMMARY"
+      - name: Export screenshots
+        if: always()
+        run: .github/workflows/export-screenshots.sh TestResults.xcresult
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: docs/screenshots
       - name: Upload test results
         if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: TestResults
           path: TestResults.xcresult
+
+  commit-screenshots:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: screenshots
+          path: docs/screenshots
+      - name: Commit changed screenshots
+        run: |
+          git add docs/screenshots
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "docs: update screenshots [skip ci]"
+          git pull --rebase
+          git push

@@ -4,7 +4,7 @@ import SwiftUI
 /// An AppKit window, because a SwiftUI `Window` scene would open at every launch on macOS 14.
 @MainActor
 final class SetupWindow {
-    private let model: SetupModel
+    let model: SetupModel
     private var window: NSWindow?
 
     init(controller: DashboardController) {
@@ -24,5 +24,7 @@ final class SetupWindow {
         self.window = window
         NSApp.activate()
         window.makeKeyAndOrderFront(nil)
+        // At launch, the app isn't active yet, and the window would open behind other apps.
+        window.orderFrontRegardless()
     }
 }

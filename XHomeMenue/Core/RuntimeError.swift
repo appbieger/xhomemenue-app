@@ -32,7 +32,7 @@ enum RuntimeError: Equatable, Sendable {
     var message: String {
         switch self {
         case .signInExpired: String(localized: "runtime.signInExpired")
-        case .unreachable(let error): error.message
+        case .unreachable(let error): String(localized: "runtime.unreachable") + " " + error.message
         case .blank: String(localized: "runtime.blank")
         case .crashed: String(localized: "runtime.crashed")
         case .unexpectedPage: String(localized: "runtime.unexpectedPage")

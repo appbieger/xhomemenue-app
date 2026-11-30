@@ -22,10 +22,20 @@ struct XHomeMenueApp: App {
 
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
-    let controller = DashboardController(settings: AppSettings())
+    let controller: DashboardController = {
+        #if DEBUG
+        if ScreenshotMode.screen != nil { return DashboardController(settings: ScreenshotMode.makeSettings()) }
+        #endif
+        return DashboardController(settings: AppSettings())
+    }()
     private lazy var setupWindow = SetupWindow(controller: controller)
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        #if DEBUG
+        if ScreenshotMode.screen != nil {
+            return ScreenshotMode.apply(to: controller, setup: setupWindow.model, showSetup: openSetup)
+        }
+        #endif
         let isTesting = ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
         if !controller.settings.isSetUp, !isTesting { openSetup() }
     }

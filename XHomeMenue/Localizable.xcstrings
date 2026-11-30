@@ -834,6 +834,23 @@
         }
       }
     },
+    "runtime.unreachable": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Assistant ist nicht erreichbar."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Assistant isn't reachable."
+          }
+        }
+      }
+    },
     "settings.addresses": {
       "extractionState": "manual",
       "localizations": {
@@ -942,7 +959,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bei der Anmeldung starten"
+            "value": "Beim Anmelden starten"
           }
         },
         "en": {
@@ -1129,13 +1146,13 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Größe"
+            "value": "Größe des Popovers"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Size"
+            "value": "Popover size"
           }
         }
       }
