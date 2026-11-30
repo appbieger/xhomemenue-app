@@ -13,6 +13,9 @@
 - Built-in offline demo dashboard (see [Architecture](architecture.md)).
 - **Give feedback** menu item that opens a prefilled GitHub issue.
 - **Quit** command, since the app has no Dock icon and no app menu.
+- Clear connection error messages with a next step for each failure, and per-host trust for self-signed certificates (see [ADR 0012](adr/0012-connection-errors-and-certificate-trust.md)).
+- Helpful empty state: when nothing is set up yet, the popover explains in one sentence what's missing and offers **Open Settings** and **Try the demo**, never an empty dashboard placeholder.
+- All texts in German and English, including error messages, dialogs, and the empty state.
 
 ## Stage 2
 
