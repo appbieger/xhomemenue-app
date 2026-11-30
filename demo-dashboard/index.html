@@ -101,7 +101,7 @@ input[type=range]:disabled { opacity: 0.5; }
 .seg button[aria-pressed="true"] { background: var(--fan-bg); color: var(--fan); }
 .seg.cover button:hover { background: var(--cover-bg); color: var(--cover); }
 .seg.heat button { font-size: 16px; }
-.seg.heat .target { flex: 1.4; background: transparent; cursor: default; font-size: 14px; font-variant-numeric: tabular-nums; }
+.seg.heat .target { flex: 1.4; white-space: nowrap; display: flex; align-items: center; justify-content: center; background: transparent; cursor: default; font-size: 14px; font-variant-numeric: tabular-nums; }
 .seg svg { width: 16px; height: 16px; }
 
 .cam { position: relative; border-radius: 10px; overflow: hidden; background: #0B0F15; aspect-ratio: 16 / 8; max-width: 100%; }
