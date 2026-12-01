@@ -43,6 +43,10 @@ Record new snapshot reference images only for intended UI changes, on the macOS 
 TEST_RUNNER_SNAPSHOT_TESTING_RECORD=all xcodebuild test -project XHomeMenue.xcodeproj -scheme XHomeMenue -destination platform=macOS -only-testing:XHomeMenueSnapshotTests CODE_SIGN_ENTITLEMENTS=
 ```
 
+### App Store screenshots
+
+Run `fastlane/store-screenshots.sh` on a Mac with a Retina display after visible UI changes and check the images in `fastlane/store/` (see [ADR 0017](docs/adr/0017-compose-app-store-screenshots-locally.md)).
+
 ## Feedback
 
 Report bugs and request features in [GitHub Issues](https://github.com/appbieger/xhomemenue-app/issues). Ask setup questions in [GitHub Discussions](https://github.com/appbieger/xhomemenue-app/discussions). There is no email support.

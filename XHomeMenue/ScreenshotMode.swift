@@ -1,10 +1,16 @@
 #if DEBUG
 import AppKit
+import WebKit
 
 /// Forces app states that only the UI tests use for the user guide (ADR 0015). Not part of release builds.
 @MainActor
 enum ScreenshotMode {
     static let screen = ProcessInfo.processInfo.environment["XHM_SCREEN"]
+
+    /// Set for the App Store screenshots: an opaque backdrop, and no demo controls.
+    private static let isStore = ProcessInfo.processInfo.environment["XHM_STORE"] != nil
+    private static let isGerman = Bundle.main.preferredLocalizations.first == "de"
+    private static var backdrop: NSWindow?
 
     /// Settings that never touch the user's own.
     static func makeSettings() -> AppSettings {
@@ -22,8 +28,8 @@ enum ScreenshotMode {
             settings.externalAddress = "https://home.example.com"
             settings.dashboards = [
                 Dashboard(path: "/lovelace", title: String(localized: "dashboard.default"), views: []),
-                Dashboard(path: "/dashboard-cameras", title: "Cameras", views: []),
-                Dashboard(path: "/dashboard-energy", title: "Energy", views: []),
+                Dashboard(path: "/dashboard-cameras", title: isGerman ? "Kameras" : "Cameras", views: []),
+                Dashboard(path: "/dashboard-energy", title: isGerman ? "Energie" : "Energy", views: []),
             ]
         }
         return settings
@@ -36,12 +42,14 @@ enum ScreenshotMode {
         default: break
         }
         hidePopoverBehindSettings()
+        if isStore { prepareForStore(controller) }
         drawWebView(of: controller)
         switch screen {
         case "setup-welcome": showSetup()
         case "setup-find":
             setup.step = .find
             setup.discovery.showSample()
+            if isStore { setup.addressText = "http://homeassistant.local:8123" }
             showSetup()
         case "setup-dashboard":
             setup.step = .dashboard
@@ -59,8 +67,32 @@ enum ScreenshotMode {
             }
         case "error-unreachable": controller.force(.failed(.unreachable(.noAnswer)))
         case "error-sign-in-expired": controller.force(.failed(.signInExpired), connection: .local)
-        case "dashboard-picker", "settings": controller.force(.showing, connection: .local)
+        case "dashboard-picker", "settings", "store-popover": controller.force(.showing, connection: .local)
         default: break
+        }
+    }
+
+    /// Covers the screen, so nothing of the user's desktop shines through or shows at the edges.
+    private static func prepareForStore(_ controller: DashboardController) {
+        let css = ".demo-pill, #reset { display: none !important }"
+        controller.webView.configuration.userContentController.addUserScript(WKUserScript(
+            source: "document.documentElement.append(Object.assign(document.createElement('style'), {textContent: '\(css)'}))",
+            injectionTime: .atDocumentEnd, forMainFrameOnly: true))
+
+        let window = NSWindow(
+            contentRect: NSScreen.main?.frame ?? .zero, styleMask: .borderless, backing: .buffered, defer: false)
+        window.backgroundColor = NSApp.effectiveAppearance.name == .darkAqua ? .black : .white
+        window.level = .floating
+        window.ignoresMouseEvents = true
+        window.orderFrontRegardless()
+        backdrop = window
+        Task {
+            while true {
+                for other in NSApp.windows where other !== window && other.styleMask.contains(.titled) {
+                    other.level = .modalPanel
+                }
+                try? await Task.sleep(for: .milliseconds(200))
+            }
         }
     }
 
@@ -79,7 +111,7 @@ enum ScreenshotMode {
 
     /// The CI runner doesn't composite web content, so a snapshot of the page covers the web view.
     private static func drawWebView(of controller: DashboardController) {
-        guard screen == "popover" || screen == "dashboard-picker" else { return }
+        guard ["popover", "dashboard-picker", "store-popover"].contains(screen) else { return }
         Task {
             while controller.webView.window == nil || controller.webView.isLoading {
                 try? await Task.sleep(for: .milliseconds(200))

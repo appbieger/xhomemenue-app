@@ -44,9 +44,10 @@ final class Discovery {
     #if DEBUG
     /// For the screenshots of the user guide.
     func showSample() {
+        let isGerman = Bundle.main.preferredLocalizations.first == "de"
         instances = [
-            Instance(name: "Home", address: "http://homeassistant.local:8123"),
-            Instance(name: "Office", address: "http://192.168.1.20:8123"),
+            Instance(name: isGerman ? "Zuhause" : "Home", address: "http://homeassistant.local:8123"),
+            Instance(name: isGerman ? "Büro" : "Office", address: "http://192.168.1.20:8123"),
         ]
         isSample = true
     }

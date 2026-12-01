@@ -53,30 +53,16 @@ platform :mac do
         PROVISIONING_PROFILE_SPECIFIER: profile_uuid
       }.map { |key, value| "#{key}=#{value.shellescape}" }.join(" ")
     )
-    prepare_screenshots
     upload_to_app_store(
       api_key: api_key,
       platform: "osx",
       app_version: version,
       submit_for_review: false,
       force: true,
+      screenshots_path: "fastlane/store",
       overwrite_screenshots: true,
-      precheck_include_in_app_purchases: false
+      # precheck fails for a Mac app with an API key.
+      run_precheck_before_submit: false
     )
-  end
-
-  desc "Place the user guide screenshots on a canvas in an App Store size."
-  lane :prepare_screenshots do
-    { "de-DE" => "de", "en-US" => "en" }.each do |locale, language|
-      target = File.join(Dir.pwd, "screenshots", locale)
-      FileUtils.mkdir_p(target)
-      names = [["light", "01-popover"], ["dark", "01-popover"], ["light", "07-dashboard-picker"], ["light", "08-settings"]]
-      names.each_with_index do |(appearance, name), index|
-        source = File.join(Dir.pwd, "..", "docs", "screenshots", "#{language}-#{appearance}", "#{name}.png")
-        # Opaque JPEG, because App Store Connect rejects images with transparency.
-        sh("sips", "-s", "format", "jpeg", "-s", "formatOptions", "best", "--padToHeightWidth", "1600", "2560",
-           "--padColor", "0A5BD6", source, "--out", File.join(target, "#{index + 1}-#{name}-#{appearance}.jpg"))
-      end
-    end
   end
 end
