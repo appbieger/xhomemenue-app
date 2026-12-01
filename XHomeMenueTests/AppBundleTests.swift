@@ -7,6 +7,10 @@ struct AppBundleTests {
         #expect(Bundle.main.object(forInfoDictionaryKey: "LSUIElement") as? Bool == true)
     }
 
+    @Test func appDeclaresNoNonExemptEncryption() {
+        #expect(Bundle.main.object(forInfoDictionaryKey: "ITSAppUsesNonExemptEncryption") as? Bool == false)
+    }
+
     @Test func germanAndEnglishStringsHaveTheSameKeys() throws {
         let german = try strings(for: "de")
         let english = try strings(for: "en")
