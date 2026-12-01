@@ -1,0 +1,1 @@
+Lights, cameras, climate: your real Home Assistant dashboard is one click away, right in the menu bar. At home and on the go, with no tracking.
