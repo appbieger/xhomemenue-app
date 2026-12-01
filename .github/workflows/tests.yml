@@ -1,78 +1,19 @@
 name: Tests
 
+# Runs all tests with coverage and updates docs/screenshots (ADRs 0011, 0015, 0018).
 on:
   push:
     branches: [main]
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: tests-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  test:
-    # Standard runner, free for public repositories. Same macOS version as the snapshot reference images (ADR 0011).
-    runs-on: xcode-27
-    timeout-minutes: 30
-    env:
-      DEVELOPER_DIR: /Applications/Xcode_27.2.app
-    steps:
-      - uses: actions/checkout@v4
-      - name: Build and test
-        run: |
-          sw_vers
-          set -o pipefail
-          xcodebuild test -project XHomeMenue.xcodeproj -scheme XHomeMenue \
-            -destination platform=macOS,arch=arm64 -resultBundlePath TestResults.xcresult \
-            -skipPackageUpdates -onlyUsePackageVersionsFromResolvedFile | tee xcodebuild.log
-      - name: Coverage summary
-        if: always()
-        run: |
-          {
-            echo '## Code coverage'
-            echo
-            echo '| File | Coverage | Lines |'
-            echo '| --- | ---: | ---: |'
-            xcrun xccov view --report --json TestResults.xcresult | jq -r '
-              .targets[] | select(.name == "XHomeMenue.app")
-              | ., (.files | sort_by(.path) | .[])
-              | "| \(if .files then "**\(.name)**" else .name end) | \(.lineCoverage * 1000 | round / 10)% | \(.coveredLines)/\(.executableLines) |"'
-          } >> "$GITHUB_STEP_SUMMARY"
-      - name: Export screenshots
-        if: always()
-        run: .github/workflows/export-screenshots.sh TestResults.xcresult
-      - name: Upload screenshots
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: screenshots
-          path: docs/screenshots
-      - name: Upload test results
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: TestResults
-          path: TestResults.xcresult
-
-  commit-screenshots:
-    needs: test
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          name: screenshots
-          path: docs/screenshots
-      - name: Commit changed screenshots
-        run: |
-          git add docs/screenshots
-          git diff --cached --quiet && exit 0
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "docs: update screenshots [skip ci]"
-          git pull --rebase
-          git push
+  tests:
+    uses: appbieger/mac-app-kit/.github/workflows/tests.yml@v1
+    with:
+      project: XHomeMenue

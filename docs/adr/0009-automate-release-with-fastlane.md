@@ -1,6 +1,6 @@
 # 0009. Automate builds, screenshots, and App Store uploads with fastlane
 
-- Status: Accepted, capturing the App Store screenshots superseded by [0017](0017-compose-app-store-screenshots-locally.md)
+- Status: Accepted, capturing the App Store screenshots superseded by [0017](0017-compose-app-store-screenshots-locally.md); implementation moved to the shared kit by [0018](0018-use-the-shared-mac-app-kit.md)
 - Date: 2026-11-30
 
 ## Context

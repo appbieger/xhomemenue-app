@@ -37,7 +37,7 @@ Run all tests with **Product > Test** or:
 xcodebuild test -project XHomeMenue.xcodeproj -scheme XHomeMenue -destination platform=macOS
 ```
 
-Record new snapshot reference images only for intended UI changes, on the macOS version of the CI runner (see `.github/workflows/tests.yml`). The sandboxed app can't write them, so recording runs without entitlements. The test run reports a failure while recording:
+Record new snapshot reference images only for intended UI changes, on the macOS version of the CI runner (see the `runner` input of the [shared tests workflow](https://github.com/appbieger/mac-app-kit/blob/v1/.github/workflows/tests.yml)). The sandboxed app can't write them, so recording runs without entitlements. The test run reports a failure while recording:
 
 ```sh
 TEST_RUNNER_SNAPSHOT_TESTING_RECORD=all xcodebuild test -project XHomeMenue.xcodeproj -scheme XHomeMenue -destination platform=macOS -only-testing:XHomeMenueSnapshotTests CODE_SIGN_ENTITLEMENTS=
