@@ -3,3 +3,24 @@ XHome Menue is a menu bar app without a Dock icon. Click the house icon in the m
 No server or account is needed for the review: choose "Try the demo" in the setup assistant or in the popover. The demo is part of the app and works offline.
 
 The app asks for local network access only to find Home Assistant on the user's own network.
+
+1. Screen recording
+See the screen recording attached to our reply in App Store Connect. It starts with launching the app and shows the setup assistant, the demo, switching dashboards, settings, and connecting to a real Home Assistant server.
+
+2. Purpose and target audience
+XHome Menue is for Mac users who run Home Assistant, the open-source home automation software, on their own server. Today they open a browser tab to check or control their home. XHome Menue puts their own Home Assistant dashboard in the macOS menu bar: one click opens it in a popover, a click outside closes it. The app shows the real Home Assistant frontend, so every card the user already set up works, including cameras. It switches automatically between the home address and the address for use away from home.
+
+3. Setup and main features
+- Without a server: launch the app, choose "Try the demo" in the setup assistant. The demo is an offline sample home built into the app.
+- With a server: the setup assistant lists Home Assistant instances on the local network, or the user enters the address. The user signs in on the regular Home Assistant sign-in page of their own server, optionally enters an external address, and picks the dashboard to show.
+- In the popover: pick a dashboard or view at the top, use back and forward, and open Settings with the gear button (addresses, start dashboard, popover size, launch at login, trusted certificates, sign out).
+The app has no accounts of its own: no registration, no login to us, nothing to delete. The only sign-in is to the user's own Home Assistant server. There is no user-generated content shared between users and no in-app purchase; the app is a paid download.
+
+4. External services
+None. The app talks only to the Home Assistant server the user enters, which the user runs themselves. There is no backend of ours, no analytics, no advertising, no AI service, and no payment processor besides the App Store. "Give feedback" opens a GitHub Issues page in the browser.
+
+5. Regional differences
+None. The app works the same in all regions. It is localized in English and German.
+
+6. Regulated industry or third-party material
+Not applicable. The app shows content from the user's own Home Assistant server. XHome Menue is an independent project and isn't affiliated with Home Assistant or Nabu Casa.
