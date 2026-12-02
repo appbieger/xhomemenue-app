@@ -1,23 +1,47 @@
 {
-  "sourceLanguage": "en",
-  "strings": {
-    "NSLocalNetworkUsageDescription": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "XHome Menue verbindet sich mit deinem Home Assistant im lokalen Netzwerk."
+  "sourceLanguage" : "en",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "comment" : "Bundle display name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "XHome Menue"
+          }
+        }
+      }
+    },
+    "CFBundleName" : {
+      "comment" : "Bundle name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "XHomeMenue"
+          }
+        }
+      }
+    },
+    "NSLocalNetworkUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "XHome Menue verbindet sich mit deinem Home Assistant im lokalen Netzwerk."
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "XHome Menue connects to your Home Assistant on the local network."
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "XHome Menue connects to your Home Assistant on the local network."
           }
         }
       }
     }
   },
-  "version": "1.0"
+  "version" : "1.0"
 }
