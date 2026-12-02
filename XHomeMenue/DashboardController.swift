@@ -124,7 +124,11 @@ final class DashboardController: NSObject {
 
     func show(path: String) {
         guard let server else { return }
-        load(server.url(path: path))
+        guard isReady, !allowsSignIn, state == .showing else { return load(server.url(path: path)) }
+        Task {
+            if await HomeAssistantPage.navigate(webView, to: path) { return }
+            load(server.url(path: path))
+        }
     }
 
     /// Shows the sign-in page in the web view.

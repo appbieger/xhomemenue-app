@@ -22,6 +22,19 @@ enum HomeAssistantPage {
         return (try? await webView.evaluateJavaScript(script)) as? Bool ?? false
     }
 
+    /// Switches the page inside the running frontend, the way its sidebar does, so the frontend doesn't start and sign
+    /// in again. Returns false if the frontend isn't there.
+    static func navigate(_ webView: WKWebView, to path: String) async -> Bool {
+        let script = """
+            if (!document.querySelector('home-assistant')) return false;
+            history.pushState(null, '', path);
+            window.dispatchEvent(new CustomEvent('location-changed', { detail: { replace: false } }));
+            return true;
+            """
+        let result = try? await webView.callAsyncJavaScript(script, arguments: ["path": path], contentWorld: .page)
+        return result as? Bool ?? false
+    }
+
     /// Dashboards and views the signed-in user can open, and the external address Home Assistant knows.
     static func info(_ webView: WKWebView) async -> (dashboards: [Dashboard], externalURL: String?)? {
         let script = """
