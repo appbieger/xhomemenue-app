@@ -2,6 +2,8 @@ XHome Menue zeigt dein Home-Assistant-Dashboard in der Menüleiste deines Mac. E
 
 Die App baut nichts nach. Sie zeigt dein echtes Dashboard, also funktionieren alle Karten, auch Kameras und eigene Karten.
 
+FRITZ!Box und UniFi? Funktionieren über Home Assistant: Sind sie dort eingebunden und auf deinem Dashboard, hast du sie auch in der Menüleiste. Zum Beispiel deinen Router, Steckdosen und Thermostate von FRITZ!, dein UniFi-Netzwerk oder die Kameras aus UniFi Protect. Eine direkte Verbindung zu diesen Geräten baut die App nicht auf.
+
 • Nur der Inhalt, ohne Kopfzeile und Seitenleiste
 • Dashboards und Ansichten direkt im Popover wechseln, mit Favoriten
 • Öffnet sich dort, wo du zuletzt warst
@@ -13,4 +15,4 @@ Die App baut nichts nach. Sie zeigt dein echtes Dashboard, also funktionieren al
 • Eingebaute Demo ohne Server
 • Kein Tracking, keine Analyse
 
-Voraussetzung ist ein eigener Home-Assistant-Server. XHome Menue ist ein unabhängiges Projekt und gehört nicht zum Home-Assistant-Projekt oder zu Nabu Casa.
+Voraussetzung ist ein eigener Home-Assistant-Server. XHome Menue ist ein unabhängiges Projekt und gehört nicht zum Home-Assistant-Projekt, zu Nabu Casa, FRITZ! oder Ubiquiti.

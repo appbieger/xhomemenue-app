@@ -1,1 +1,1 @@
-home assistant,smart home,dashboard,menüleiste,kamera,licht,hausautomation
+home,assistant,smart,fritzbox,fritz,unifi,ubiquiti,protect,kamera,licht,hausautomation,menüleiste

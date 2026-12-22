@@ -25,4 +25,4 @@ None. The app talks only to the Home Assistant server the user enters, which the
 None. The app works the same in all regions. It is localized in English and German.
 
 6. Regulated industry or third-party material
-Not applicable. The app shows content from the user's own Home Assistant server. XHome Menue is an independent project and isn't affiliated with Home Assistant or Nabu Casa.
+Not applicable. The app shows content from the user's own Home Assistant server. XHome Menue is an independent project and isn't affiliated with Home Assistant, Nabu Casa, FRITZ!, or Ubiquiti. The App Store texts and keywords name FRITZ!Box and UniFi only to describe devices that users can add to their own Home Assistant and then see on their dashboard. The app doesn't connect to these devices directly.

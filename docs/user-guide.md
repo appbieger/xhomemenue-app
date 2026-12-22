@@ -50,6 +50,14 @@ To keep dashboards at hand, open one and choose **Add to favorites** in the pick
 
 ![Dashboard picker](screenshots/en-light/07-dashboard-picker.png)
 
+## Show your FRITZ!Box and UniFi devices
+
+XHome Menue shows everything on your Home Assistant dashboard, including your FRITZ!Box and your UniFi devices. The app doesn't connect to them directly, you set them up in Home Assistant:
+
+1. In Home Assistant, add the matching integration: [FRITZ!Box Tools](https://www.home-assistant.io/integrations/fritz/) for the router, [FRITZ!SmartHome](https://www.home-assistant.io/integrations/fritzbox/) for smart plugs and thermostats, [UniFi Network](https://www.home-assistant.io/integrations/unifi/) for your network, or [UniFi Protect](https://www.home-assistant.io/integrations/unifiprotect/) for cameras.
+2. Put the devices on a dashboard.
+3. Choose this dashboard at the top of the popover.
+
 ## Settings
 
 Open **Settings** with the gear button in the popover header.

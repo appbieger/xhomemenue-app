@@ -6,6 +6,8 @@ XHome Menue puts your Home Assistant dashboard in the macOS menu bar. Click the 
 
 The app doesn't rebuild your controls. It shows the real Home Assistant frontend, so every card you already use works, including cameras and custom cards from HACS.
 
+That includes your FRITZ!Box and UniFi devices: add them to Home Assistant with its [FRITZ!Box Tools](https://www.home-assistant.io/integrations/fritz/), [FRITZ!SmartHome](https://www.home-assistant.io/integrations/fritzbox/), [UniFi Network](https://www.home-assistant.io/integrations/unifi/), or [UniFi Protect](https://www.home-assistant.io/integrations/unifiprotect/) integration and put them on your dashboard. XHome Menue doesn't connect to them directly.
+
 ## Features
 
 - One click on the menu bar icon opens your dashboard, a click outside closes it.
@@ -65,4 +67,4 @@ The source code is licensed under the [MIT License](LICENSE).
 
 The name "XHome Menue" and the app icon are **not** covered by the MIT License. You may not use them to publish or distribute your own build of this app, for example in the Mac App Store.
 
-XHome Menue is an independent project and isn't affiliated with or endorsed by the Home Assistant project or Nabu Casa.
+XHome Menue is an independent project and isn't affiliated with or endorsed by the Home Assistant project, Nabu Casa, FRITZ!, or Ubiquiti.
