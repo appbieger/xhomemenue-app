@@ -23,5 +23,10 @@
 	</array>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>XHome Menue connects to your Home Assistant on the local network.</string>
+	<!-- macOS reveals the Wi-Fi name only with location permission (ADR 0019). -->
+	<key>NSLocationUsageDescription</key>
+	<string>The app only reads the name of your Wi-Fi to recognize your home network. It never reads your location.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>The app only reads the name of your Wi-Fi to recognize your home network. It never reads your location.</string>
 </dict>
 </plist>

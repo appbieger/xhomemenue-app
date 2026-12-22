@@ -41,6 +41,40 @@
           }
         }
       }
+    },
+    "NSLocationUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die App liest nur den Namen deines WLANs, um dein Heimnetz zu erkennen. Deinen Standort fragt sie nie ab."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The app only reads the name of your Wi-Fi to recognize your home network. It never reads your location."
+          }
+        }
+      }
+    },
+    "NSLocationWhenInUseUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die App liest nur den Namen deines WLANs, um dein Heimnetz zu erkennen. Deinen Standort fragt sie nie ab."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The app only reads the name of your Wi-Fi to recognize your home network. It never reads your location."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

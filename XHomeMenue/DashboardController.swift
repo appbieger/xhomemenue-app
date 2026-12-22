@@ -22,10 +22,16 @@ final class DashboardController: NSObject {
     private(set) var currentPath: String?
     private(set) var canGoBack = false
     private(set) var canGoForward = false
+    /// The usable area of the screen the popover opens on.
+    private(set) var screenSize = NSScreen.main?.visibleFrame.size ?? PopoverSize.large.size
 
     @ObservationIgnored let settings: AppSettings
     @ObservationIgnored let trust: CertificateTrust
+    /// Lets tests set the network.
+    @ObservationIgnored var currentNetworks = HomeNetwork.current
     @ObservationIgnored private var server: ServerAddress?
+    /// Whether the web view holds a page from the internal address, also while an error covers it.
+    @ObservationIgnored private var holdsLocalPage = false
     @ObservationIgnored private var isForced = false
     @ObservationIgnored private var showsDemo = false
     @ObservationIgnored private var allowsSignIn = false
@@ -68,6 +74,7 @@ final class DashboardController: NSObject {
 
     /// Called every time the popover opens.
     func popoverDidOpen() {
+        if let size = NSScreen.main?.visibleFrame.size, size != screenSize { screenSize = size }
         // "Always this dashboard" means every time, not only after a launch.
         if settings.openMode == .fixed, let path = settings.fixedPath, isReady, !allowsSignIn, state == .showing,
            !DashboardPath.shows(path, in: currentPath) {
@@ -84,7 +91,8 @@ final class DashboardController: NSObject {
         guard openTask == nil else { return }
         openTask = Task {
             await openNow()
-            openTask = nil
+            // A canceled task has been replaced already.
+            if !Task.isCancelled { openTask = nil }
         }
     }
 
@@ -164,11 +172,15 @@ final class DashboardController: NSObject {
             state = .empty
             return
         }
+        // Without a home network there is nothing to ask macOS for.
+        let isHome = settings.homeNetworks.isEmpty
+            ? nil : HomeNetwork.isHome(saved: settings.homeNetworks, current: currentNetworks())
+        if isHome == false, holdsLocalPage { unload() }
         if server == nil { state = .connecting }
         do {
             let trust = trust
             let choice = try await AddressSwitch.choose(
-                internal: settings.internalServer, external: settings.externalServer
+                internal: settings.internalServer, external: settings.externalServer, isHome: isHome
             ) { (address) async throws(ConnectionError) in
                 try await ServerCheck(trust: trust, timeout: address.isLocal ? 3 : 10).run(address)
             }
@@ -180,6 +192,7 @@ final class DashboardController: NSObject {
             // Keep the view when switching between the internal and external address.
             let path = currentPath
             server = choice.address
+            holdsLocalPage = choice.kind == .local
             allowsSignIn = false
             load(path.map { choice.address.url(path: $0) } ?? startURL(choice.address))
         } catch {
@@ -189,10 +202,23 @@ final class DashboardController: NSObject {
         }
     }
 
+    /// Closes the page, so it doesn't reconnect to the internal address in a foreign network (ADR 0019).
+    private func unload() {
+        loadTask?.cancel()
+        webView.stopLoading()
+        webView.loadHTMLString("", baseURL: nil)
+        holdsLocalPage = false
+        server = nil
+        connection = nil
+        isReady = false
+        allowsSignIn = false
+    }
+
     private func openDemo() {
         connection = .demo
         guard !showsDemo else { return }
         showsDemo = true
+        holdsLocalPage = false
         server = nil
         state = .showing
         let url = DemoDashboard.url()
@@ -269,11 +295,18 @@ final class DashboardController: NSObject {
         }
     }
 
+    /// A check that is still running may have started in the previous network.
+    private func networkDidChange() {
+        openTask?.cancel()
+        openTask = nil
+        open()
+    }
+
     private func startMonitoringNetwork() {
         guard monitor == nil else { return }
         let monitor = NWPathMonitor()
         monitor.pathUpdateHandler = { [weak self] _ in
-            Task { @MainActor in self?.open() }
+            Task { @MainActor in self?.networkDidChange() }
         }
         monitor.start(queue: .main)
         self.monitor = monitor

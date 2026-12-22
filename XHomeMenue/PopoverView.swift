@@ -4,7 +4,16 @@ struct PopoverView: View {
     let controller: DashboardController
     var openSetup: () -> Void = {}
 
+    /// The size while the user drags the handle, and where the drag started.
+    @State private var draggedSize: CGSize?
+    @State private var dragStart: (mouse: CGPoint, size: CGSize)?
+
     private var settings: AppSettings { controller.settings }
+
+    private var size: CGSize {
+        PopoverSize.clamp(
+            draggedSize ?? settings.customSize ?? settings.popoverSize.size, to: controller.screenSize)
+    }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -15,7 +24,7 @@ struct PopoverView: View {
             Divider()
             footer
         }
-        .frame(width: settings.popoverSize.size.width, height: settings.popoverSize.size.height)
+        .frame(width: size.width, height: size.height)
     }
 
     private var header: some View {
@@ -136,19 +145,60 @@ struct PopoverView: View {
 
     private var footer: some View {
         HStack {
-            switch controller.connection {
-            case .local: Label("connection.local", systemImage: "house")
-            case .external: Label("connection.external", systemImage: "globe")
-            case .demo: Label("connection.demo", systemImage: "play.circle")
-            case nil: Text("connection.none")
+            Group {
+                switch controller.connection {
+                case .local: Label("connection.local", systemImage: "house")
+                case .external: Label("connection.external", systemImage: "globe")
+                case .demo: Label("connection.demo", systemImage: "play.circle")
+                case nil: Text("connection.none")
+                }
             }
+            .accessibilityIdentifier("popover.connection")
             Spacer()
+            resizeHandle
         }
         .font(.caption)
         .foregroundStyle(.secondary)
         .padding(.horizontal, 10)
         .padding(.vertical, 6)
-        .accessibilityIdentifier("popover.connection")
+    }
+
+    private var resizeHandle: some View {
+        let handle = Image(systemName: "arrow.up.left.and.arrow.down.right")
+            .padding(4)
+            .contentShape(.rect)
+            .gesture(
+                // The popover moves while it grows, so only the position on the screen is reliable.
+                // A distance of 0 reports the mouse down, so the drag starts before the mouse has moved.
+                DragGesture(minimumDistance: 0, coordinateSpace: .global)
+                    .onChanged { _ in
+                        let mouse = NSEvent.mouseLocation
+                        let start = dragStart ?? (mouse, size)
+                        dragStart = start
+                        draggedSize = PopoverSize.clamp(
+                            CGSize(
+                                width: start.size.width + mouse.x - start.mouse.x,
+                                height: start.size.height + start.mouse.y - mouse.y),
+                            to: controller.screenSize)
+                    }
+                    .onEnded { _ in
+                        // A plain click keeps the preset.
+                        if draggedSize != dragStart?.size { settings.customSize = draggedSize }
+                        draggedSize = nil
+                        dragStart = nil
+                    }
+            )
+            .padding(-4)
+            .help("popover.resize")
+            .accessibilityLabel(Text("popover.resize"))
+            .accessibilityIdentifier("popover.resize")
+        return Group {
+            if #available(macOS 15, *) {
+                handle.pointerStyle(.frameResize(position: .bottomTrailing))
+            } else {
+                handle
+            }
+        }
     }
 
     private func title(of path: String?) -> String {

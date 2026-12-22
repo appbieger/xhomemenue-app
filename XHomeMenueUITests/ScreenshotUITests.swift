@@ -12,7 +12,7 @@ final class ScreenshotUITests: XCTestCase {
         let capture = { (name: String, steps: (XCUIApplication) -> XCUIElement) in
             let app = XCUIApplication()
             app.launchArguments = ["-AppleLanguages", "(\(language))", "-AppleLocale", language]
-            app.launchEnvironment = ["XHM_SCREEN": String(name.dropFirst(3)), "XHM_APPEARANCE": appearance]
+            app.launchEnvironment = ["XHM_SCREEN": name.hasSuffix("settings-general") ? "settings" : String(name.dropFirst(3)), "XHM_APPEARANCE": appearance]
             app.launch()
             let element = steps(app)
             XCTAssertTrue(element.waitForExistence(timeout: 10), name)
@@ -55,6 +55,14 @@ final class ScreenshotUITests: XCTestCase {
         capture("09-error-unreachable", openPopover)
         capture("10-error-sign-in-expired", openPopover)
         capture("11-empty-state", openPopover)
+        capture("12-settings-general") { app in
+            _ = self.openPopover(app)
+            let gear = app.descendants(matching: .any)["popover.settings"].firstMatch
+            XCTAssertTrue(gear.waitForExistence(timeout: 15))
+            gear.click()
+            app.toolbars.buttons[language == "de" ? "Allgemein" : "General"].firstMatch.click()
+            return app.windows.firstMatch
+        }
     }
 
     /// The app needs a moment to draw the web view, see `ScreenshotMode.drawWebView`.

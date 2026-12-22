@@ -93,4 +93,25 @@ struct ConnectionTests {
             }
         }
     }
+
+    @Test func neverContactsInternalAddressAwayFromHome() async throws {
+        let away = away
+        let choice = try await AddressSwitch.choose(internal: home, external: away, isHome: false) {
+            (address) async throws(ConnectionError) in
+            #expect(address == away)
+            return address
+        }
+        #expect(choice.kind == .external)
+    }
+
+    @Test func reportsMissingExternalAddressAwayFromHome() async {
+        await #expect(throws: ConnectionError.notAtHome) {
+            try await AddressSwitch.choose(internal: home, external: nil, isHome: false) { $0 }
+        }
+    }
+
+    @Test func prefersInternalAddressAtHome() async throws {
+        let choice = try await AddressSwitch.choose(internal: home, external: away, isHome: true) { $0 }
+        #expect(choice.kind == .local)
+    }
 }

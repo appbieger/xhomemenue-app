@@ -18,6 +18,7 @@ enum ScreenshotMode {
         let defaults = UserDefaults(suiteName: suite)!
         defaults.removePersistentDomain(forName: suite)
         let settings = AppSettings(defaults: defaults)
+        settings.shortcut = GlobalShortcut(keyCode: 4, modifiers: [.control, .option], characters: "h")
         switch screen {
         case "popover":
             settings.isDemo = true
@@ -30,6 +31,9 @@ enum ScreenshotMode {
                 Dashboard(path: "/lovelace", title: String(localized: "dashboard.default"), views: []),
                 Dashboard(path: "/dashboard-cameras", title: isGerman ? "Kameras" : "Cameras", views: []),
                 Dashboard(path: "/dashboard-energy", title: isGerman ? "Energie" : "Energy", views: []),
+            ]
+            settings.homeNetworks = [
+                HomeNetwork(kind: .wifi, identifier: "Home", name: isGerman ? "Zuhause" : "Home"),
             ]
         }
         return settings

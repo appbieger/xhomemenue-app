@@ -1,1 +1,4 @@
-Die erste Version von XHome Menue.
+• Tastenkürzel: Öffne dein Dashboard aus jeder App.
+• Freie Größe: Zieh das Popover unten rechts so groß, wie du es brauchst.
+• Heimnetz: Lege fest, in welchem Netzwerk die App deine lokale Adresse nutzt.
+• Dashboards wechseln schneller, ohne neu zu laden.

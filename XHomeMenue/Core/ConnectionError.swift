@@ -7,6 +7,8 @@ enum ConnectionError: Error, Equatable, Sendable {
     case noAnswer
     case offline
     case localNetworkDenied
+    /// Outside the home network, without an external address (ADR 0019).
+    case notAtHome
     case insecureConnection
     case notHomeAssistant
     case starting
@@ -55,6 +57,7 @@ enum ConnectionError: Error, Equatable, Sendable {
         case .noAnswer: String(localized: "error.noAnswer")
         case .offline: String(localized: "error.offline")
         case .localNetworkDenied: String(localized: "error.localNetworkDenied")
+        case .notAtHome: String(localized: "error.notAtHome")
         case .insecureConnection: String(localized: "error.insecureConnection")
         case .notHomeAssistant: String(localized: "error.notHomeAssistant")
         case .starting: String(localized: "error.starting")

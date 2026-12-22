@@ -12,6 +12,15 @@ enum PopoverSize: String, CaseIterable, Identifiable, Sendable {
         case .large: CGSize(width: 520, height: 760)
         }
     }
+
+    static let minimum = CGSize(width: 320, height: 320)
+
+    /// Keeps a size usable and on the screen.
+    static func clamp(_ size: CGSize, to screen: CGSize) -> CGSize {
+        CGSize(
+            width: max(minimum.width, min(size.width, screen.width)).rounded(),
+            height: max(minimum.height, min(size.height, screen.height)).rounded())
+    }
 }
 
 enum OpenMode: String, CaseIterable, Identifiable, Sendable {
@@ -36,17 +45,23 @@ final class AppSettings {
     var internalAddress: String? { didSet { defaults.set(internalAddress, forKey: "internalAddress") } }
     var externalAddress: String? { didSet { defaults.set(externalAddress, forKey: "externalAddress") } }
     var isDemo: Bool { didSet { defaults.set(isDemo, forKey: "isDemo") } }
-    var popoverSize: PopoverSize { didSet { defaults.set(popoverSize.rawValue, forKey: "popoverSize") } }
+    /// Choosing a preset discards the custom size.
+    var popoverSize: PopoverSize {
+        didSet {
+            defaults.set(popoverSize.rawValue, forKey: "popoverSize")
+            customSize = nil
+        }
+    }
+    /// Set when the user dragged the popover to a size of their own.
+    var customSize: CGSize? { didSet { save(customSize, forKey: "customSize") } }
+    var shortcut: GlobalShortcut? { didSet { save(shortcut, forKey: "shortcut") } }
+    /// Where the internal address may be used. Empty means everywhere (ADR 0019).
+    var homeNetworks: [HomeNetwork] { didSet { save(homeNetworks, forKey: "homeNetworks") } }
     var openMode: OpenMode { didSet { defaults.set(openMode.rawValue, forKey: "openMode") } }
     var lastPath: String? { didSet { defaults.set(lastPath, forKey: "lastPath") } }
     var fixedPath: String? { didSet { defaults.set(fixedPath, forKey: "fixedPath") } }
-    var dashboards: [Dashboard] {
-        didSet { defaults.set(try? JSONEncoder().encode(dashboards), forKey: "dashboards") }
-    }
-
-    var setupProgress: SetupProgress? {
-        didSet { defaults.set(setupProgress.flatMap { try? JSONEncoder().encode($0) }, forKey: "setupProgress") }
-    }
+    var dashboards: [Dashboard] { didSet { save(dashboards, forKey: "dashboards") } }
+    var setupProgress: SetupProgress? { didSet { save(setupProgress, forKey: "setupProgress") } }
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
@@ -57,10 +72,19 @@ final class AppSettings {
         openMode = defaults.string(forKey: "openMode").flatMap(OpenMode.init) ?? .last
         lastPath = defaults.string(forKey: "lastPath")
         fixedPath = defaults.string(forKey: "fixedPath")
-        dashboards = defaults.data(forKey: "dashboards")
-            .flatMap { try? JSONDecoder().decode([Dashboard].self, from: $0) } ?? []
-        setupProgress = defaults.data(forKey: "setupProgress")
-            .flatMap { try? JSONDecoder().decode(SetupProgress.self, from: $0) }
+        customSize = Self.load("customSize", from: defaults)
+        shortcut = Self.load("shortcut", from: defaults)
+        homeNetworks = Self.load("homeNetworks", from: defaults) ?? []
+        dashboards = Self.load("dashboards", from: defaults) ?? []
+        setupProgress = Self.load("setupProgress", from: defaults)
+    }
+
+    private func save(_ value: (some Encodable)?, forKey key: String) {
+        defaults.set(value.flatMap { try? JSONEncoder().encode($0) }, forKey: key)
+    }
+
+    private static func load<Value: Decodable>(_ key: String, from defaults: UserDefaults) -> Value? {
+        defaults.data(forKey: key).flatMap { try? JSONDecoder().decode(Value.self, from: $0) }
     }
 
     var internalServer: ServerAddress? { internalAddress.flatMap { try? ServerAddress($0) } }
@@ -77,6 +101,7 @@ final class AppSettings {
         lastPath = nil
         fixedPath = nil
         dashboards = []
+        homeNetworks = []
         setupProgress = nil
     }
 }

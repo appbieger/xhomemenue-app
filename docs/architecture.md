@@ -18,6 +18,7 @@ flowchart LR
 
 - The popover loads the selected dashboard URL and hides the header and sidebar with injected CSS. See [ADR 0003](adr/0003-hide-header-with-injected-css.md).
 - Settings load the list of dashboards through the API.
+- The global shortcut opens a panel with the same content, because no public API opens the popover. Both share one web view. See [ADR 0020](adr/0020-open-a-panel-with-the-global-shortcut.md).
 - Credentials live in the Keychain. The web session lives in the persistent `WKWebView` data store.
 
 ## Switching between internal and external address
@@ -27,15 +28,15 @@ At home the app uses the internal address, away from home the external one, with
 ### Flow
 
 1. The app watches network changes with `NWPathMonitor` and also checks every time the popover opens.
-2. If a home network is defined and detected, it loads the internal address.
-3. If no home network is defined, it requests the internal address with a short timeout, for example `/manifest.json`. If Home Assistant answers, the app stays internal, otherwise it switches to the external address.
+2. If a home network is defined and the Mac isn't on it, the app unloads a page from the internal address and uses the external one.
+3. Otherwise it requests the internal address with a short timeout, for example `/manifest.json`. If Home Assistant answers, the app stays internal, otherwise it switches to the external address.
 4. On a switch, the popover reloads the same dashboard view under the other address.
 5. The footer shows which connection is active: **local** or **external**.
 
 ### Stages
 
 - **MVP:** Reachability check of the internal address, no permissions needed.
-- **Stage 2:** Home network by Wi-Fi name and hardware address. macOS requires location permission to read the Wi-Fi name. The app explains this dialog first.
+- **Stage 2 (version 1.1):** Home network by Wi-Fi name and hardware address. macOS requires location permission to read the Wi-Fi name, and the app asks for it only when the user adds a network. See [ADR 0019](adr/0019-use-the-local-address-only-on-the-home-network.md).
 
 ### Notes
 
