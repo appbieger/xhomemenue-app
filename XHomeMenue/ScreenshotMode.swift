@@ -32,7 +32,6 @@ enum ScreenshotMode {
                 Dashboard(path: "/dashboard-cameras", title: isGerman ? "Kameras" : "Cameras", views: []),
                 Dashboard(path: "/dashboard-energy", title: isGerman ? "Energie" : "Energy", views: []),
             ]
-            settings.favorites = settings.dashboards.map(\.path)
             settings.homeNetworks = [
                 HomeNetwork(kind: .wifi, identifier: "Home", name: isGerman ? "Zuhause" : "Home"),
             ]

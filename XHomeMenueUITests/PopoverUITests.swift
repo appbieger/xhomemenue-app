@@ -72,13 +72,6 @@ final class PopoverUITests: XCTestCase {
         XCTAssertEqual(popover.frame.minY, before.minY, accuracy: 1)
     }
 
-    func testFavoritesShowInPopover() {
-        launchScreen("dashboard-picker")
-        app.openPopover()
-
-        XCTAssertTrue(app.buttons["Cameras"].waitForExistence(timeout: 5))
-    }
-
     func testQuitButtonQuitsApp() {
         launch(language: "de")
         app.openPopover()

@@ -57,8 +57,6 @@ final class AppSettings {
     var shortcut: GlobalShortcut? { didSet { save(shortcut, forKey: "shortcut") } }
     /// Where the internal address may be used. Empty means everywhere (ADR 0019).
     var homeNetworks: [HomeNetwork] { didSet { save(homeNetworks, forKey: "homeNetworks") } }
-    /// Paths of dashboards or views, in the order the user added them.
-    var favorites: [String] { didSet { defaults.set(favorites, forKey: "favorites") } }
     var openMode: OpenMode { didSet { defaults.set(openMode.rawValue, forKey: "openMode") } }
     var lastPath: String? { didSet { defaults.set(lastPath, forKey: "lastPath") } }
     var fixedPath: String? { didSet { defaults.set(fixedPath, forKey: "fixedPath") } }
@@ -74,7 +72,6 @@ final class AppSettings {
         openMode = defaults.string(forKey: "openMode").flatMap(OpenMode.init) ?? .last
         lastPath = defaults.string(forKey: "lastPath")
         fixedPath = defaults.string(forKey: "fixedPath")
-        favorites = defaults.stringArray(forKey: "favorites") ?? []
         customSize = Self.load("customSize", from: defaults)
         shortcut = Self.load("shortcut", from: defaults)
         homeNetworks = Self.load("homeNetworks", from: defaults) ?? []
@@ -104,7 +101,6 @@ final class AppSettings {
         lastPath = nil
         fixedPath = nil
         dashboards = []
-        favorites = []
         homeNetworks = []
         setupProgress = nil
     }

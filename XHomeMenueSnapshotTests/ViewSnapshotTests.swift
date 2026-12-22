@@ -29,17 +29,6 @@ final class ViewSnapshotTests: XCTestCase {
         try assertSnapshots(SettingsView(controller: controller, isLoginItem: { false }))
     }
 
-    func testPopoverFavorites() throws {
-        controller.settings.internalAddress = "http://homeassistant.local:8123"
-        controller.settings.dashboards = [
-            Dashboard(path: "/lovelace", title: "Home", views: []),
-            Dashboard(path: "/dashboard-cameras", title: "Cameras", views: []),
-        ]
-        controller.settings.favorites = ["/lovelace", "/dashboard-cameras"]
-        controller.force(.failed(.unreachable(.notAtHome)))
-        try assertSnapshots(PopoverView(controller: controller))
-    }
-
     func testSetupWelcome() throws {
         try assertSnapshots(SetupView(model: SetupModel(controller: controller), isLoginItem: { false }))
     }

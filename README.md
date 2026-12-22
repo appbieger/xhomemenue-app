@@ -13,7 +13,6 @@ That includes your FRITZ!Box and UniFi devices: add them to Home Assistant with 
 - One click on the menu bar icon opens your dashboard, a click outside closes it.
 - Shows only the dashboard content, without the Home Assistant header and sidebar.
 - Pick the start dashboard from a list of your dashboards and views.
-- Favorite dashboards, one click or ⌘1 to ⌘9 away.
 - A global keyboard shortcut opens the dashboard from any app.
 - Three popover sizes, or drag it to your own.
 - Switches between your internal and external address automatically, and uses the internal one only on your home network if you define it.

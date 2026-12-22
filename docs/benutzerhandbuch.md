@@ -46,8 +46,6 @@ Beim ersten Start öffnet sich der Einrichtungsassistent. Mit **Zurück** und **
 
 Wähle oben im Popover ein Dashboard oder eine Ansicht aus. Mit den Pfeilen daneben gehst du durch die besuchten Seiten vor und zurück. Beim nächsten Öffnen zeigt das Popover das zuletzt genutzte Dashboard. Soll es immer mit demselben Dashboard starten, ändere **Beim Öffnen anzeigen** in den **Einstellungen**.
 
-Damit du wichtige Dashboards schnell erreichst, öffne eines und wähle in der Auswahl **Zu Favoriten hinzufügen**. Deine Favoriten stehen unter der Kopfzeile, mit ⌘1 bis ⌘9 wechselst du zwischen ihnen. Zum Entfernen öffne das Dashboard und wähle **Aus Favoriten entfernen**.
-
 ![Dashboard-Auswahl](screenshots/de-light/07-dashboard-picker.png)
 
 ## FRITZ!Box und UniFi anzeigen

@@ -24,7 +24,6 @@
 
 Version 1.1:
 
-- Several favorite dashboards, switchable in the popover.
 - Home network defined by Wi-Fi name and hardware address (see [ADR 0019](adr/0019-use-the-local-address-only-on-the-home-network.md)).
 - Global keyboard shortcut to open the popover (see [ADR 0020](adr/0020-open-a-panel-with-the-global-shortcut.md)).
 - Freely resizable popover.
@@ -37,7 +36,7 @@ Version 1.1:
 
 ## Screens
 
-1. **Popover:** Header with back and forward buttons, dashboard picker, and buttons for reload, open in Home Assistant, and settings. Favorites as a bar below the header, once there are any. The dashboard below. A footer shows the connection (local, external, or demo) and the handle for resizing.
+1. **Popover:** Header with back and forward buttons, dashboard picker, and buttons for reload, open in Home Assistant, and settings. The dashboard below. A footer shows the connection (local, external, or demo) and the handle for resizing.
 2. **Setup assistant:** Seven steps with **Back** and **Continue**: welcome with **Try the demo**, list of found Home Assistant instances with manual entry, certificate (if needed), sign-in, optional external address, dashboard choice, and done.
 3. **Settings:** Two tabs. **Connection:** local address, external address, home network with **Add current network**, and trusted certificates. **General:** start dashboard, popover size, keyboard shortcut, launch at login, and sign out.
 

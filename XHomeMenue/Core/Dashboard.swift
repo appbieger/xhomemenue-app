@@ -29,22 +29,6 @@ enum DashboardPath {
         return "/" + first == Dashboard.defaultPath || dashboards.contains { $0.path == "/" + first }
     }
 
-    /// The dashboard or view to save as a favorite for a shown path. The first page inside a dashboard without several
-    /// views counts as the dashboard.
-    static func favorite(for path: String?, in dashboards: [Dashboard]) -> String? {
-        guard let path, let dashboard = dashboards.first(where: { shows($0.path, in: path) }) else { return nil }
-        return dashboard.views.count > 1 && dashboard.views.contains { $0.path == path } ? path : dashboard.path
-    }
-
-    /// The favorites that still exist, with their titles.
-    static func favorites(_ paths: [String], in dashboards: [Dashboard]) -> [Dashboard.View] {
-        paths.compactMap { path in
-            let title = dashboards.first { $0.path == path }?.title
-                ?? dashboards.flatMap(\.views).first { $0.path == path }?.title
-            return title.map { Dashboard.View(path: path, title: $0) }
-        }
-    }
-
     /// Whether the shown path is the given dashboard or one of its views.
     static func shows(_ path: String, in shown: String?) -> Bool {
         guard let shown else { return false }

@@ -15,14 +15,9 @@ struct PopoverView: View {
             draggedSize ?? settings.customSize ?? settings.popoverSize.size, to: controller.screenSize)
     }
 
-    private var favorites: [Dashboard.View] {
-        settings.isDemo ? [] : DashboardPath.favorites(settings.favorites, in: settings.dashboards)
-    }
-
     var body: some View {
         VStack(spacing: 0) {
             header
-            if !favorites.isEmpty { favoritesBar }
             Divider()
             content
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -73,28 +68,6 @@ struct PopoverView: View {
         .padding(8)
     }
 
-    private var favoritesBar: some View {
-        let current = DashboardPath.favorite(for: controller.currentPath, in: settings.dashboards)
-        return ScrollView(.horizontal) {
-            HStack(spacing: 4) {
-                ForEach(Array(favorites.enumerated()), id: \.element.id) { index, favorite in
-                    let isCurrent = favorite.path == current
-                    Button(favorite.title) { controller.show(path: favorite.path) }
-                        .keyboardShortcut(index < 9 ? KeyboardShortcut(KeyEquivalent(Character("\(index + 1)"))) : nil)
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 3)
-                        .background(isCurrent ? AnyShapeStyle(.selection) : AnyShapeStyle(.quaternary), in: .capsule)
-                        .accessibilityAddTraits(isCurrent ? .isSelected : [])
-                }
-            }
-            .padding(.horizontal, 8)
-        }
-        .scrollIndicators(.never)
-        .buttonStyle(.plain)
-        .padding(.bottom, 8)
-        .accessibilityIdentifier("popover.favorites")
-    }
-
     private var dashboardPicker: some View {
         Menu(title(of: controller.currentPath)) {
             ForEach(settings.dashboards) { dashboard in
@@ -106,14 +79,6 @@ struct PopoverView: View {
                     }
                 } else {
                     Button(dashboard.title) { controller.show(path: dashboard.path) }
-                }
-            }
-            if let path = DashboardPath.favorite(for: controller.currentPath, in: settings.dashboards) {
-                Divider()
-                if settings.favorites.contains(path) {
-                    Button("popover.removeFavorite") { settings.favorites.removeAll { $0 == path } }
-                } else {
-                    Button("popover.addFavorite") { settings.favorites.append(path) }
                 }
             }
         }

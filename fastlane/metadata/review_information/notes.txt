@@ -15,7 +15,7 @@ XHome Menue is for Mac users who run Home Assistant, the open-source home automa
 3. Setup and main features
 - Without a server: launch the app, choose "Try the demo" in the setup assistant. The demo is an offline sample home built into the app.
 - With a server: the setup assistant lists Home Assistant instances on the local network, or the user enters the address. The user signs in on the regular Home Assistant sign-in page of their own server, optionally enters an external address, and picks the dashboard to show.
-- In the popover: pick a dashboard or view at the top, use back and forward, and open Settings with the gear button (addresses, start dashboard, home network, popover size, keyboard shortcut, launch at login, trusted certificates, sign out). Favorites, a global keyboard shortcut, and a handle for resizing are new in version 1.1.
+- In the popover: pick a dashboard or view at the top, use back and forward, and open Settings with the gear button (addresses, start dashboard, home network, popover size, keyboard shortcut, launch at login, trusted certificates, sign out). A global keyboard shortcut and a handle for resizing are new in version 1.1.
 The app has no accounts of its own: no registration, no login to us, nothing to delete. The only sign-in is to the user's own Home Assistant server. There is no user-generated content shared between users and no in-app purchase; the app is a paid download.
 
 4. External services

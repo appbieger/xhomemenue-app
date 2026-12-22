@@ -5,7 +5,7 @@ The app doesn't rebuild anything. It shows your real dashboard, so every card wo
 FRITZ!Box and UniFi? They work through Home Assistant: once you add them there and put them on your dashboard, you have them in the menu bar too. For example your router, smart plugs, and thermostats from FRITZ!, your UniFi network, or your UniFi Protect cameras. The app doesn't connect to these devices directly.
 
 • Content only, without header and sidebar
-• Switch dashboards and views in the popover, with favorites
+• Switch dashboards and views in the popover
 • Opens where you left off
 • Switches between your local and external address automatically, local only on your home network if you like
 • Finds Home Assistant on your network

@@ -5,7 +5,7 @@ Die App baut nichts nach. Sie zeigt dein echtes Dashboard, also funktionieren al
 FRITZ!Box und UniFi? Funktionieren über Home Assistant: Sind sie dort eingebunden und auf deinem Dashboard, hast du sie auch in der Menüleiste. Zum Beispiel deinen Router, Steckdosen und Thermostate von FRITZ!, dein UniFi-Netzwerk oder die Kameras aus UniFi Protect. Eine direkte Verbindung zu diesen Geräten baut die App nicht auf.
 
 • Nur der Inhalt, ohne Kopfzeile und Seitenleiste
-• Dashboards und Ansichten direkt im Popover wechseln, mit Favoriten
+• Dashboards und Ansichten direkt im Popover wechseln
 • Öffnet sich dort, wo du zuletzt warst
 • Wechselt automatisch zwischen lokaler und externer Adresse, auf Wunsch lokal nur im Heimnetz
 • Findet Home Assistant in deinem Netzwerk

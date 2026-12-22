@@ -42,25 +42,6 @@ struct DashboardPathTests {
     @Test func opensDefaultWithoutSavedDashboard() {
         #expect(DashboardPath.start(saved: nil, dashboards: dashboards) == ("/lovelace", false))
     }
-
-    private let withViews = [
-        Dashboard(path: "/a-b", title: "A", views: [
-            .init(path: "/a-b/0", title: "First"), .init(path: "/a-b/1", title: "Second"),
-        ]),
-        Dashboard(path: "/c-d", title: "C", views: [.init(path: "/c-d/0", title: "Only")]),
-    ]
-
-    @Test(arguments: [
-        ("/a-b/1", "/a-b/1"), ("/a-b", "/a-b"), ("/a-b/subview", "/a-b"), ("/c-d/0", "/c-d"), ("/x-y", nil), (nil, nil),
-    ])
-    func findsFavoriteForShownPath(shown: String?, expected: String?) {
-        #expect(DashboardPath.favorite(for: shown, in: withViews) == expected)
-    }
-
-    @Test func hidesDeletedFavoritesAndKeepsTheOrder() {
-        let favorites = DashboardPath.favorites(["/c-d", "/deleted/0", "/a-b/1"], in: withViews)
-        #expect(favorites.map(\.title) == ["C", "Second"])
-    }
 }
 
 @MainActor
@@ -105,20 +86,17 @@ struct AppSettingsTests {
 
     @Test func persistsStageTwoSettings() throws {
         let settings = AppSettings(defaults: defaults)
-        settings.favorites = ["/a-b"]
         settings.customSize = CGSize(width: 444, height: 555)
         settings.homeNetworks = [HomeNetwork(kind: .wifi, identifier: "Test", name: "Test")]
         settings.shortcut = try #require(GlobalShortcut(keyCode: 4, modifiers: [.command, .shift], characters: "h"))
 
         let loaded = AppSettings(defaults: defaults)
-        #expect(loaded.favorites == ["/a-b"])
         #expect(loaded.customSize == CGSize(width: 444, height: 555))
         #expect(loaded.homeNetworks == settings.homeNetworks)
         #expect(loaded.shortcut == settings.shortcut)
 
         settings.reset()
         let reset = AppSettings(defaults: defaults)
-        #expect(reset.favorites.isEmpty)
         #expect(reset.homeNetworks.isEmpty)
         #expect(reset.customSize != nil)
         #expect(reset.shortcut != nil)

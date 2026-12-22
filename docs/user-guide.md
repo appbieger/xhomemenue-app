@@ -46,8 +46,6 @@ When you start XHome Menue for the first time, the setup assistant opens. Use **
 
 Choose a dashboard or view from the picker at the top of the popover. The arrow buttons next to it go back and forward through the pages you visited. Next time you open the popover, it shows the dashboard you used last. To always start on the same dashboard, change **When opening, show** in **Settings**.
 
-To keep dashboards at hand, open one and choose **Add to favorites** in the picker. Your favorites appear below the header, and ⌘1 to ⌘9 switch between them. To remove one, open it and choose **Remove from favorites**.
-
 ![Dashboard picker](screenshots/en-light/07-dashboard-picker.png)
 
 ## Show your FRITZ!Box and UniFi devices
