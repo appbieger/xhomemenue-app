@@ -22,7 +22,8 @@ final class StoreScreenshotUITests: XCTestCase {
         capture("settings-light", screen: "settings", language) { app in
             app.openPopover()
             app.descendants(matching: .any)["popover.settings"].firstMatch.click()
-            return app.windows.matching(self.titled).firstMatch
+            // Its title is the name of the open tab.
+            return app.windows.firstMatch
         }
     }
 
