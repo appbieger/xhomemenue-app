@@ -6,9 +6,7 @@ XHome Menue puts your Home Assistant dashboard in the macOS menu bar. Click the 
 
 The app doesn't rebuild your controls. It shows the real Home Assistant frontend, so every card you already use works, including cameras and custom cards from HACS.
 
-> **Status:** In development. The first version isn't released yet.
-
-## Features (first version)
+## Features
 
 - One click on the menu bar icon opens your dashboard, a click outside closes it.
 - Shows only the dashboard content, without the Home Assistant header and sidebar.
@@ -22,7 +20,7 @@ The app doesn't rebuild your controls. It shows the real Home Assistant frontend
 
 Requires macOS 14 Sonoma or later.
 
-- **Mac App Store:** A signed build with automatic updates will be available as a paid download.
+- **[Mac App Store](https://apps.apple.com/app/id6739231166):** A signed build with automatic updates, available as a paid download.
 - **Build from source:** Free. Clone this repository and build it with Xcode. See [Build from source](#build-from-source).
 
 ## Build from source
