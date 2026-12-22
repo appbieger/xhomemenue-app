@@ -3,12 +3,13 @@ XHome Menue zeigt dein Home-Assistant-Dashboard in der Menüleiste deines Mac. E
 Die App baut nichts nach. Sie zeigt dein echtes Dashboard, also funktionieren alle Karten, auch Kameras und eigene Karten.
 
 • Nur der Inhalt, ohne Kopfzeile und Seitenleiste
-• Dashboards und Ansichten direkt im Popover wechseln
+• Dashboards und Ansichten direkt im Popover wechseln, mit Favoriten
 • Öffnet sich dort, wo du zuletzt warst
-• Wechselt automatisch zwischen lokaler und externer Adresse
+• Wechselt automatisch zwischen lokaler und externer Adresse, auf Wunsch lokal nur im Heimnetz
 • Findet Home Assistant in deinem Netzwerk
 • Unterstützt selbstsignierte Zertifikate nach deiner Bestätigung
-• Drei Größen, Start bei der Anmeldung
+• Öffnet sich mit deinem Tastenkürzel aus jeder App
+• Größe frei wählbar, Start bei der Anmeldung
 • Eingebaute Demo ohne Server
 • Kein Tracking, keine Analyse
 

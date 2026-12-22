@@ -1,1 +1,5 @@
-The first version of XHome Menue.
+• Favorites: switch between your most important dashboards in the popover, also with ⌘1 to ⌘9.
+• Keyboard shortcut: open your dashboard from any app.
+• Free size: drag the bottom right corner of the popover to the size you need.
+• Home network: choose the networks in which the app uses your local address.
+• Dashboards switch faster, without reloading.

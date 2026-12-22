@@ -10,6 +10,10 @@ XHome Menue zeigt dein Home-Assistant-Dashboard in der macOS-Menüleiste. Voraus
 
 Klicke auf das Haus-Symbol in der Menüleiste. Das Popover öffnet sich mit deinem Dashboard. Ein Klick außerhalb des Popovers schließt es.
 
+Willst du es aus jeder App mit der Tastatur öffnen, nimm in den **Einstellungen** unter **Allgemein** ein **Tastenkürzel** auf. Drückst du es noch einmal, schließt sich das Popover.
+
+Zieh am Griff unten rechts, um die Größe des Popovers zu ändern.
+
 ![Popover mit dem Demo-Dashboard](screenshots/de-light/01-popover.png)
 
 ## App einrichten
@@ -42,20 +46,31 @@ Beim ersten Start öffnet sich der Einrichtungsassistent. Mit **Zurück** und **
 
 Wähle oben im Popover ein Dashboard oder eine Ansicht aus. Mit den Pfeilen daneben gehst du durch die besuchten Seiten vor und zurück. Beim nächsten Öffnen zeigt das Popover das zuletzt genutzte Dashboard. Soll es immer mit demselben Dashboard starten, ändere **Beim Öffnen anzeigen** in den **Einstellungen**.
 
+Damit du wichtige Dashboards schnell erreichst, öffne eines und wähle in der Auswahl **Zu Favoriten hinzufügen**. Deine Favoriten stehen unter der Kopfzeile, mit ⌘1 bis ⌘9 wechselst du zwischen ihnen. Zum Entfernen öffne das Dashboard und wähle **Aus Favoriten entfernen**.
+
 ![Dashboard-Auswahl](screenshots/de-light/07-dashboard-picker.png)
 
 ## Einstellungen
 
 Öffne die **Einstellungen** mit dem Zahnrad oben im Popover.
 
+Unter **Verbindung**:
+
 - **Lokale Adresse** und **Externe Adresse:** Zu Hause nutzt die App die lokale Adresse, sonst die externe.
-- **Beim Öffnen anzeigen:** **Zuletzt angezeigtes Dashboard** oder **Immer dieses Dashboard**.
-- **Fenstergröße:** **Klein**, **Mittel** oder **Groß**.
-- **Beim Anmelden starten**
+- **Heimnetz:** Wähle zu Hause **Aktuelles Netzwerk hinzufügen**. Ab dann nutzt die App die lokale Adresse nur noch dort, und in einem fremden Netz kann kein anderes Gerät antworten. Für den WLAN-Namen fragt macOS nach der Ortungsberechtigung. Die App fragt deinen Standort nie ab. Ein Kabel erkennt die App am Netzwerkadapter, trag es also nur ein, wenn der Adapter zu Hause bleibt.
 - **Vertraute Zertifikate:** Zertifikate prüfen und entfernen, denen du vertraut hast.
+
+![Einstellungen für die Verbindung](screenshots/de-light/08-settings.png)
+
+Unter **Allgemein**:
+
+- **Beim Öffnen anzeigen:** **Zuletzt angezeigtes Dashboard** oder **Immer dieses Dashboard**.
+- **Größe des Popovers:** **Klein**, **Mittel** oder **Groß**. Hast du am Griff gezogen, steht hier **Eigene**.
+- **Tastenkürzel:** Wähle **Aufnehmen** und drücke eine Taste zusammen mit ⌘ oder ⌃.
+- **Beim Anmelden starten**
 - **Abmelden**
 
-![Einstellungen](screenshots/de-light/08-settings.png)
+![Allgemeine Einstellungen](screenshots/de-light/12-settings-general.png)
 
 ## Wenn etwas nicht klappt
 
@@ -64,6 +79,7 @@ Die App sagt dir, was passiert ist und was du tun kannst.
 | Meldung | Was du tust |
 | --- | --- |
 | Home Assistant ist nicht erreichbar | Prüfe, ob Home Assistant läuft und dein Mac online ist. Die App versucht es automatisch erneut. |
+| Dein Mac ist nicht in deinem Heimnetz | Trage in den **Einstellungen** eine externe Adresse ein oder füge dieses Netzwerk als Heimnetz hinzu. Bist du zu Hause, prüfe, ob macOS XHome Menue die Ortungsdienste erlaubt. |
 | Anmeldung abgelaufen | Wähle **Erneut anmelden**. |
 | Das ist nicht dein Home Assistant | Du bist vielleicht in einem Netzwerk mit eigener Anmeldeseite, zum Beispiel im Hotel. Prüfe die Adresse in den **Einstellungen**. |
 | Das Dashboard lädt nicht | Wähle **Neu laden**. |

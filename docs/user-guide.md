@@ -10,6 +10,10 @@ XHome Menue shows your Home Assistant dashboard in the macOS menu bar. Requires 
 
 Click the house icon in the menu bar. The popover opens with your dashboard. Click anywhere outside the popover to close it.
 
+To open it from any app with the keyboard, record a **Keyboard shortcut** in **Settings** under **General**. Pressing it again closes the popover.
+
+Drag the handle at the bottom right to resize the popover.
+
 ![Popover with the demo dashboard](screenshots/en-light/01-popover.png)
 
 ## Set up the app
@@ -42,20 +46,31 @@ When you start XHome Menue for the first time, the setup assistant opens. Use **
 
 Choose a dashboard or view from the picker at the top of the popover. The arrow buttons next to it go back and forward through the pages you visited. Next time you open the popover, it shows the dashboard you used last. To always start on the same dashboard, change **When opening, show** in **Settings**.
 
+To keep dashboards at hand, open one and choose **Add to favorites** in the picker. Your favorites appear below the header, and ⌘1 to ⌘9 switch between them. To remove one, open it and choose **Remove from favorites**.
+
 ![Dashboard picker](screenshots/en-light/07-dashboard-picker.png)
 
 ## Settings
 
 Open **Settings** with the gear button in the popover header.
 
+Under **Connection**:
+
 - **Local address** and **External address:** The app uses the local address at home and the external address everywhere else.
-- **When opening, show:** **Last shown dashboard** or **Always this dashboard**.
-- **Popover size:** **Small**, **Medium**, or **Large**.
-- **Launch at login**
+- **Home network:** While you're at home, choose **Add current network**. From then on, the app uses the local address only there, so no other device in a foreign network can answer. For the Wi-Fi name, macOS asks for location permission. The app never reads your location. A cable is recognized by its network adapter, so add it only if the adapter stays at home.
 - **Trusted certificates:** Review and remove certificates you trusted.
+
+![Connection settings](screenshots/en-light/08-settings.png)
+
+Under **General**:
+
+- **When opening, show:** **Last shown dashboard** or **Always this dashboard**.
+- **Popover size:** **Small**, **Medium**, or **Large**. After you dragged the handle, it shows **Custom**.
+- **Keyboard shortcut:** Choose **Record** and press a key together with ⌘ or ⌃.
+- **Launch at login**
 - **Sign out**
 
-![Settings](screenshots/en-light/08-settings.png)
+![General settings](screenshots/en-light/12-settings-general.png)
 
 ## When something goes wrong
 
@@ -64,6 +79,7 @@ The app tells you what happened and what to do next.
 | Message | What to do |
 | --- | --- |
 | Home Assistant isn't reachable | Check that Home Assistant runs and your Mac is online. The app retries automatically. |
+| Your Mac isn't on your home network | Enter an external address in **Settings**, or add this network as a home network. If you are at home, check that macOS allows location services for XHome Menue. |
 | Sign-in expired | Choose **Sign in again**. |
 | This isn't your Home Assistant | You may be on a network with its own login page, for example in a hotel. Open **Settings** to check the address. |
 | The dashboard doesn't load | Choose **Reload**. |

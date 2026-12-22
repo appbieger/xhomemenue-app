@@ -1,6 +1,6 @@
 # 0016. Point to the menu bar icon after setup
 
-- Status: Accepted
+- Status: Accepted, the ruling against a second popover window superseded by [0020](0020-open-a-panel-with-the-global-shortcut.md)
 - Date: 2026-11-30
 
 ## Context

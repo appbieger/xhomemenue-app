@@ -3,12 +3,13 @@ XHome Menue shows your Home Assistant dashboard in the menu bar of your Mac. Cli
 The app doesn't rebuild anything. It shows your real dashboard, so every card works, including cameras and custom cards.
 
 • Content only, without header and sidebar
-• Switch dashboards and views in the popover
+• Switch dashboards and views in the popover, with favorites
 • Opens where you left off
-• Switches between your local and external address automatically
+• Switches between your local and external address automatically, local only on your home network if you like
 • Finds Home Assistant on your network
 • Supports self-signed certificates after you confirm them
-• Three sizes, launch at login
+• Opens from any app with your keyboard shortcut
+• Resize it freely, launch at login
 • Built-in demo without a server
 • No tracking, no analytics
 
