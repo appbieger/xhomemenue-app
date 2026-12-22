@@ -1,1 +1,1 @@
-Your dashboard in the menu bar
+Home Assistant in the menu bar

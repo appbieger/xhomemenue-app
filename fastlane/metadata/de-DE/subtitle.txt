@@ -1,1 +1,1 @@
-Dein Dashboard im Menü
+Home Assistant im Menü

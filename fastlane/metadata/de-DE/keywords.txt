@@ -1,1 +1,1 @@
-home assistant,smart home,dashboard,menüleiste,kamera,licht,hausautomation
+smart,smarthome,dashboard,menüleiste,hausautomation,kamera,licht,heizung,klima,energie,steuerung
