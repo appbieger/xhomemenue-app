@@ -8,6 +8,7 @@ struct XHomeMenueApp: App {
         MenuBarExtra {
             PopoverView(controller: delegate.controller, openSetup: delegate.openSetup)
                 .background(WindowVisibility { delegate.controller.popoverDidOpen() })
+                .background(DismissReader { delegate.shortcutPanel.dismissPopover = $0 })
         } label: {
             // The label gives VoiceOver the app name instead of the image name.
             Image("MenuBarIcon", label: Text("menuBar.title"))
@@ -29,8 +30,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         return DashboardController(settings: AppSettings())
     }()
     private lazy var setupWindow = SetupWindow(controller: controller)
+    private(set) lazy var shortcutPanel = ShortcutPanel(controller: controller) { [weak self] in self?.openSetup() }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        HotKey.shared.action = { [weak self] in self?.shortcutPanel.toggle() }
+        HotKey.shared.register(controller.settings.shortcut)
         #if DEBUG
         if ScreenshotMode.screen != nil {
             return ScreenshotMode.apply(to: controller, setup: setupWindow.model, showSetup: openSetup)
@@ -47,8 +51,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 }
 
+/// Hands out the action that closes the popover of the menu bar icon.
+private struct DismissReader: View {
+    @Environment(\.dismiss) private var dismiss
+    let onRead: (DismissAction) -> Void
+
+    var body: some View {
+        Color.clear.onAppear { onRead(dismiss) }
+    }
+}
+
 /// Calls back every time its window becomes key. `onAppear` only runs when the popover opens for the first time.
-private struct WindowVisibility: NSViewRepresentable {
+struct WindowVisibility: NSViewRepresentable {
     let onOpen: () -> Void
 
     func makeNSView(context: Context) -> NSView { ObserverView(onOpen: onOpen) }

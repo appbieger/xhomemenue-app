@@ -17,7 +17,27 @@ final class ViewSnapshotTests: XCTestCase {
 
     func testSettings() throws {
         controller.settings.openMode = .fixed
+        controller.settings.customSize = CGSize(width: 450, height: 700)
+        controller.settings.shortcut = GlobalShortcut(keyCode: 4, modifiers: [.control, .option], characters: "h")
+        try assertSnapshots(SettingsView(controller: controller, isLoginItem: { false }, tab: .general))
+    }
+
+    func testSettingsConnection() throws {
+        controller.settings.homeNetworks = [
+            HomeNetwork(kind: .wired, identifier: "00:00:5e:00:53:01", name: "Ethernet"),
+        ]
         try assertSnapshots(SettingsView(controller: controller, isLoginItem: { false }))
+    }
+
+    func testPopoverFavorites() throws {
+        controller.settings.internalAddress = "http://homeassistant.local:8123"
+        controller.settings.dashboards = [
+            Dashboard(path: "/lovelace", title: "Home", views: []),
+            Dashboard(path: "/dashboard-cameras", title: "Cameras", views: []),
+        ]
+        controller.settings.favorites = ["/lovelace", "/dashboard-cameras"]
+        controller.force(.failed(.unreachable(.notAtHome)))
+        try assertSnapshots(PopoverView(controller: controller))
     }
 
     func testSetupWelcome() throws {

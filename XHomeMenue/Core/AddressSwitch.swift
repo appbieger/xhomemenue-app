@@ -4,14 +4,17 @@ enum ConnectionKind: Sendable {
     case local, external, demo
 }
 
-/// Chooses between the internal and external address (ADR 0005).
+/// Chooses between the internal and external address (ADRs 0005, 0019).
 enum AddressSwitch {
     typealias Check = @Sendable (ServerAddress) async throws(ConnectionError) -> ServerAddress
 
     /// Internal if it answers, otherwise external. Throws the error the user can act on.
-    static func choose(internal internalServer: ServerAddress?, external: ServerAddress?, check: Check)
-        async throws(ConnectionError) -> (address: ServerAddress, kind: ConnectionKind) {
-        guard let internalServer else {
+    /// - Parameter isHome: `false` never contacts the internal address, `nil` means no home network is defined.
+    static func choose(
+        internal internalServer: ServerAddress?, external: ServerAddress?, isHome: Bool? = nil, check: Check
+    ) async throws(ConnectionError) -> (address: ServerAddress, kind: ConnectionKind) {
+        if isHome == false, internalServer != nil, external == nil { throw .notAtHome }
+        guard let internalServer, isHome != false else {
             guard let external else { throw .invalidAddress }
             return (try await check(external), .external)
         }

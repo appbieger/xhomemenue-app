@@ -40,6 +40,45 @@ final class PopoverUITests: XCTestCase {
         XCTAssertNotEqual(lamp.value as? Int, initialValue)
     }
 
+    /// The shortcut in `ScreenshotMode` is ⌃⌥H.
+    func testGlobalShortcutOpensAndClosesPopover() {
+        launchScreen("popover")
+        let popover = app.descendants(matching: .any)["popover.more"].firstMatch
+        XCTAssertTrue(app.menuBars.statusItems.firstMatch.waitForExistence(timeout: 15))
+        XCTAssertFalse(popover.exists)
+
+        app.typeKey("h", modifierFlags: [.control, .option])
+        XCTAssertTrue(popover.waitForExistence(timeout: 5))
+        app.typeKey("h", modifierFlags: [.control, .option])
+        XCTAssertTrue(popover.waitForNonExistence(timeout: 5))
+
+        // It also closes the popover of the menu bar icon.
+        app.openPopover()
+        app.typeKey("h", modifierFlags: [.control, .option])
+        XCTAssertTrue(popover.waitForNonExistence(timeout: 5))
+    }
+
+    func testDraggingTheHandleResizesPopover() {
+        launchScreen("popover")
+        app.openPopover()
+        let popover = app.dialogs.firstMatch
+        let before = popover.frame
+        let handle = app.descendants(matching: .any)["popover.resize"].firstMatch
+            .coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        handle.click(forDuration: 0.2, thenDragTo: handle.withOffset(CGVector(dx: -40, dy: -80)))
+
+        XCTAssertEqual(popover.frame.width, before.width - 40, accuracy: 6)
+        XCTAssertEqual(popover.frame.height, before.height - 80, accuracy: 6)
+        XCTAssertEqual(popover.frame.minY, before.minY, accuracy: 1)
+    }
+
+    func testFavoritesShowInPopover() {
+        launchScreen("dashboard-picker")
+        app.openPopover()
+
+        XCTAssertTrue(app.buttons["Cameras"].waitForExistence(timeout: 5))
+    }
+
     func testQuitButtonQuitsApp() {
         launch(language: "de")
         app.openPopover()
@@ -54,6 +93,13 @@ final class PopoverUITests: XCTestCase {
 
     private func launch(language: String) {
         app.launchArguments = ["-AppleLanguages", "(\(language))", "-isDemo", "YES"]
+        app.launch()
+    }
+
+    /// Uses settings of its own, so the test doesn't change the user's.
+    private func launchScreen(_ name: String) {
+        app.launchArguments = ["-AppleLanguages", "(en)"]
+        app.launchEnvironment["XHM_SCREEN"] = name
         app.launch()
     }
 

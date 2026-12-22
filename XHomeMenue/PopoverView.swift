@@ -4,18 +4,32 @@ struct PopoverView: View {
     let controller: DashboardController
     var openSetup: () -> Void = {}
 
+    /// The size while the user drags the handle, and where the drag started.
+    @State private var draggedSize: CGSize?
+    @State private var dragStart: (mouse: CGPoint, size: CGSize)?
+
     private var settings: AppSettings { controller.settings }
+
+    private var size: CGSize {
+        PopoverSize.clamp(
+            draggedSize ?? settings.customSize ?? settings.popoverSize.size, to: controller.screenSize)
+    }
+
+    private var favorites: [Dashboard.View] {
+        settings.isDemo ? [] : DashboardPath.favorites(settings.favorites, in: settings.dashboards)
+    }
 
     var body: some View {
         VStack(spacing: 0) {
             header
+            if !favorites.isEmpty { favoritesBar }
             Divider()
             content
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             Divider()
             footer
         }
-        .frame(width: settings.popoverSize.size.width, height: settings.popoverSize.size.height)
+        .frame(width: size.width, height: size.height)
     }
 
     private var header: some View {
@@ -59,6 +73,28 @@ struct PopoverView: View {
         .padding(8)
     }
 
+    private var favoritesBar: some View {
+        let current = DashboardPath.favorite(for: controller.currentPath, in: settings.dashboards)
+        return ScrollView(.horizontal) {
+            HStack(spacing: 4) {
+                ForEach(Array(favorites.enumerated()), id: \.element.id) { index, favorite in
+                    let isCurrent = favorite.path == current
+                    Button(favorite.title) { controller.show(path: favorite.path) }
+                        .keyboardShortcut(index < 9 ? KeyboardShortcut(KeyEquivalent(Character("\(index + 1)"))) : nil)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 3)
+                        .background(isCurrent ? AnyShapeStyle(.selection) : AnyShapeStyle(.quaternary), in: .capsule)
+                        .accessibilityAddTraits(isCurrent ? .isSelected : [])
+                }
+            }
+            .padding(.horizontal, 8)
+        }
+        .scrollIndicators(.never)
+        .buttonStyle(.plain)
+        .padding(.bottom, 8)
+        .accessibilityIdentifier("popover.favorites")
+    }
+
     private var dashboardPicker: some View {
         Menu(title(of: controller.currentPath)) {
             ForEach(settings.dashboards) { dashboard in
@@ -70,6 +106,14 @@ struct PopoverView: View {
                     }
                 } else {
                     Button(dashboard.title) { controller.show(path: dashboard.path) }
+                }
+            }
+            if let path = DashboardPath.favorite(for: controller.currentPath, in: settings.dashboards) {
+                Divider()
+                if settings.favorites.contains(path) {
+                    Button("popover.removeFavorite") { settings.favorites.removeAll { $0 == path } }
+                } else {
+                    Button("popover.addFavorite") { settings.favorites.append(path) }
                 }
             }
         }
@@ -136,19 +180,58 @@ struct PopoverView: View {
 
     private var footer: some View {
         HStack {
-            switch controller.connection {
-            case .local: Label("connection.local", systemImage: "house")
-            case .external: Label("connection.external", systemImage: "globe")
-            case .demo: Label("connection.demo", systemImage: "play.circle")
-            case nil: Text("connection.none")
+            Group {
+                switch controller.connection {
+                case .local: Label("connection.local", systemImage: "house")
+                case .external: Label("connection.external", systemImage: "globe")
+                case .demo: Label("connection.demo", systemImage: "play.circle")
+                case nil: Text("connection.none")
+                }
             }
+            .accessibilityIdentifier("popover.connection")
             Spacer()
+            resizeHandle
         }
         .font(.caption)
         .foregroundStyle(.secondary)
         .padding(.horizontal, 10)
         .padding(.vertical, 6)
-        .accessibilityIdentifier("popover.connection")
+    }
+
+    private var resizeHandle: some View {
+        let handle = Image(systemName: "arrow.up.left.and.arrow.down.right")
+            .padding(4)
+            .contentShape(.rect)
+            .gesture(
+                // The popover moves while it grows, so only the position on the screen is reliable.
+                DragGesture(minimumDistance: 1, coordinateSpace: .global)
+                    .onChanged { _ in
+                        let mouse = NSEvent.mouseLocation
+                        let start = dragStart ?? (mouse, size)
+                        dragStart = start
+                        draggedSize = PopoverSize.clamp(
+                            CGSize(
+                                width: start.size.width + mouse.x - start.mouse.x,
+                                height: start.size.height + start.mouse.y - mouse.y),
+                            to: controller.screenSize)
+                    }
+                    .onEnded { _ in
+                        settings.customSize = draggedSize
+                        draggedSize = nil
+                        dragStart = nil
+                    }
+            )
+            .padding(-4)
+            .help("popover.resize")
+            .accessibilityLabel(Text("popover.resize"))
+            .accessibilityIdentifier("popover.resize")
+        return Group {
+            if #available(macOS 15, *) {
+                handle.pointerStyle(.frameResize(position: .bottomTrailing))
+            } else {
+                handle
+            }
+        }
     }
 
     private func title(of path: String?) -> String {

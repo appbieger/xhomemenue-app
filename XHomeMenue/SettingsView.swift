@@ -7,6 +7,9 @@ struct SettingsView: View {
     var openSetup: () -> Void = {}
     var isLoginItem = { SMAppService.mainApp.status == .enabled }
 
+    enum Tab { case connection, general }
+
+    @State var tab = Tab.connection
     @State private var internalText = ""
     @State private var externalText = ""
     @State private var internalCheck = AddressCheck()
@@ -18,7 +21,24 @@ struct SettingsView: View {
     private var settings: AppSettings { controller.settings }
 
     var body: some View {
-        @Bindable var settings = controller.settings
+        TabView(selection: $tab) {
+            connectionTab
+                .tabItem { Label("settings.tab.connection", systemImage: "network") }
+                .tag(Tab.connection)
+            generalTab
+                .tabItem { Label("settings.tab.general", systemImage: "gearshape") }
+                .tag(Tab.general)
+        }
+        .frame(width: 520)
+        .fixedSize(horizontal: false, vertical: true)
+        .onAppear(perform: refresh)
+        .confirmationDialog("settings.signOut.question", isPresented: $confirmsSignOut) {
+            Button("settings.signOut", role: .destructive) { Task { await signOut() } }
+            Button("button.cancel", role: .cancel) {}
+        }
+    }
+
+    private var connectionTab: some View {
         Form {
             Section("settings.addresses") {
                 AddressField(title: "settings.internal", check: internalCheck, text: $internalText) {
@@ -33,22 +53,7 @@ struct SettingsView: View {
                 }
                 .disabled(!hasChanges || internalCheck.isRunning || externalCheck.isRunning)
             }
-            Section("settings.popover") {
-                Picker("settings.openMode", selection: $settings.openMode) {
-                    Text("settings.openMode.last").tag(OpenMode.last)
-                    Text("settings.openMode.fixed").tag(OpenMode.fixed)
-                }
-                if settings.openMode == .fixed {
-                    DashboardPicker(dashboards: settings.dashboards, selection: $settings.fixedPath)
-                }
-                Picker("settings.size", selection: $settings.popoverSize) {
-                    Text("settings.size.small").tag(PopoverSize.small)
-                    Text("settings.size.medium").tag(PopoverSize.medium)
-                    Text("settings.size.large").tag(PopoverSize.large)
-                }
-                Toggle("settings.launchAtLogin", isOn: $launchesAtLogin)
-                    .onChange(of: launchesAtLogin) { _, isOn in setLaunchAtLogin(isOn) }
-            }
+            HomeNetworkSection(controller: controller)
             if !fingerprints.isEmpty {
                 Section("settings.certificates") {
                     ForEach(fingerprints.sorted(by: <), id: \.key) { name, fingerprint in
@@ -67,6 +72,33 @@ struct SettingsView: View {
                     }
                 }
             }
+        }
+        .formStyle(.grouped)
+    }
+
+    private var generalTab: some View {
+        @Bindable var settings = controller.settings
+        return Form {
+            Section("settings.popover") {
+                Picker("settings.openMode", selection: $settings.openMode) {
+                    Text("settings.openMode.last").tag(OpenMode.last)
+                    Text("settings.openMode.fixed").tag(OpenMode.fixed)
+                }
+                if settings.openMode == .fixed {
+                    DashboardPicker(dashboards: settings.dashboards, selection: $settings.fixedPath)
+                }
+                Picker("settings.size", selection: size) {
+                    Text("settings.size.small").tag(PopoverSize?.some(.small))
+                    Text("settings.size.medium").tag(PopoverSize?.some(.medium))
+                    Text("settings.size.large").tag(PopoverSize?.some(.large))
+                    if settings.customSize != nil {
+                        Text("settings.size.custom").tag(PopoverSize?.none)
+                    }
+                }
+                ShortcutField(shortcut: $settings.shortcut)
+                Toggle("settings.launchAtLogin", isOn: $launchesAtLogin)
+                    .onChange(of: launchesAtLogin) { _, isOn in setLaunchAtLogin(isOn) }
+            }
             Section {
                 Button("settings.openSetup", action: openSetup)
                 if settings.isDemo {
@@ -80,12 +112,14 @@ struct SettingsView: View {
             }
         }
         .formStyle(.grouped)
-        .frame(width: 520)
-        .fixedSize(horizontal: false, vertical: true)
-        .onAppear(perform: refresh)
-        .confirmationDialog("settings.signOut.question", isPresented: $confirmsSignOut) {
-            Button("settings.signOut", role: .destructive) { Task { await signOut() } }
-            Button("button.cancel", role: .cancel) {}
+    }
+
+    /// `nil` stands for the custom size.
+    private var size: Binding<PopoverSize?> {
+        Binding {
+            settings.customSize == nil ? settings.popoverSize : nil
+        } set: {
+            if let size = $0 { settings.popoverSize = size }
         }
     }
 
