@@ -169,7 +169,8 @@ struct PopoverView: View {
             .contentShape(.rect)
             .gesture(
                 // The popover moves while it grows, so only the position on the screen is reliable.
-                DragGesture(minimumDistance: 1, coordinateSpace: .global)
+                // A distance of 0 reports the mouse down, so the drag starts before the mouse has moved.
+                DragGesture(minimumDistance: 0, coordinateSpace: .global)
                     .onChanged { _ in
                         let mouse = NSEvent.mouseLocation
                         let start = dragStart ?? (mouse, size)
@@ -181,7 +182,8 @@ struct PopoverView: View {
                             to: controller.screenSize)
                     }
                     .onEnded { _ in
-                        settings.customSize = draggedSize
+                        // A plain click keeps the preset.
+                        if draggedSize != dragStart?.size { settings.customSize = draggedSize }
                         draggedSize = nil
                         dragStart = nil
                     }

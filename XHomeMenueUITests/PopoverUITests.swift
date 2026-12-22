@@ -65,6 +65,8 @@ final class PopoverUITests: XCTestCase {
         let before = popover.frame
         let handle = app.descendants(matching: .any)["popover.resize"].firstMatch
             .coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        handle.click()
+        XCTAssertEqual(popover.frame, before)
         handle.click(forDuration: 0.2, thenDragTo: handle.withOffset(CGVector(dx: -40, dy: -80)))
 
         XCTAssertEqual(popover.frame.width, before.width - 40, accuracy: 6)
