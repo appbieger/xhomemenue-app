@@ -48,14 +48,6 @@ Wähle oben im Popover ein Dashboard oder eine Ansicht aus. Mit den Pfeilen dane
 
 ![Dashboard-Auswahl](screenshots/de-light/07-dashboard-picker.png)
 
-## FRITZ!Box und UniFi anzeigen
-
-XHome Menue zeigt alles, was auf deinem Home-Assistant-Dashboard liegt, also auch deine FRITZ!Box und deine UniFi-Geräte. Die App verbindet sich nicht direkt mit ihnen, die Einrichtung passiert in Home Assistant:
-
-1. Füge in Home Assistant die passende Integration hinzu: [FRITZ!Box Tools](https://www.home-assistant.io/integrations/fritz/) für den Router, [FRITZ!SmartHome](https://www.home-assistant.io/integrations/fritzbox/) für Steckdosen und Thermostate, [UniFi Network](https://www.home-assistant.io/integrations/unifi/) für dein Netzwerk oder [UniFi Protect](https://www.home-assistant.io/integrations/unifiprotect/) für Kameras.
-2. Leg die Geräte auf ein Dashboard.
-3. Wähle dieses Dashboard oben im Popover aus.
-
 ## Einstellungen
 
 Öffne die **Einstellungen** mit dem Zahnrad oben im Popover.

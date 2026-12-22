@@ -1,1 +1,1 @@
-home,assistant,smart,automation,fritzbox,fritz,unifi,ubiquiti,protect,camera,light,climate
+home assistant,smart home,dashboard,menu bar,camera,light,home automation

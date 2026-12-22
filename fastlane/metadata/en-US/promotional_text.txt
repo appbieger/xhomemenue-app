@@ -1,1 +1,1 @@
-Your real Home Assistant dashboard in the menu bar: lights, cameras, climate. FRITZ!Box and UniFi too, once you add them to Home Assistant. No tracking.
+Lights, cameras, climate: your real Home Assistant dashboard is one click away, right in the menu bar. At home and on the go, with no tracking.
