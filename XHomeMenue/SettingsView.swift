@@ -9,7 +9,7 @@ struct SettingsView: View {
 
     enum Tab { case connection, general }
 
-    @State var tab = Tab.connection
+    @State private var tab = Tab.connection
     @State private var internalText = ""
     @State private var externalText = ""
     @State private var internalCheck = AddressCheck()
@@ -38,7 +38,7 @@ struct SettingsView: View {
         }
     }
 
-    private var connectionTab: some View {
+    var connectionTab: some View {
         Form {
             Section("settings.addresses") {
                 AddressField(title: "settings.internal", check: internalCheck, text: $internalText) {
@@ -76,7 +76,7 @@ struct SettingsView: View {
         .formStyle(.grouped)
     }
 
-    private var generalTab: some View {
+    var generalTab: some View {
         @Bindable var settings = controller.settings
         return Form {
             Section("settings.popover") {

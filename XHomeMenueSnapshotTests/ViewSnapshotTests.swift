@@ -19,14 +19,14 @@ final class ViewSnapshotTests: XCTestCase {
         controller.settings.openMode = .fixed
         controller.settings.customSize = CGSize(width: 450, height: 700)
         controller.settings.shortcut = GlobalShortcut(keyCode: 4, modifiers: [.control, .option], characters: "h")
-        try assertSnapshots(SettingsView(controller: controller, isLoginItem: { false }, tab: .general))
+        try assertSettingsSnapshots(\.generalTab)
     }
 
     func testSettingsConnection() throws {
         controller.settings.homeNetworks = [
             HomeNetwork(kind: .wired, identifier: "00:00:5e:00:53:01", name: "Ethernet"),
         ]
-        try assertSnapshots(SettingsView(controller: controller, isLoginItem: { false }))
+        try assertSettingsSnapshots(\.connectionTab)
     }
 
     func testSetupWelcome() throws {
@@ -56,6 +56,16 @@ final class ViewSnapshotTests: XCTestCase {
         let model = SetupModel(controller: controller)
         model.step = .done
         try assertSnapshots(SetupView(model: model, isLoginItem: { false }))
+    }
+
+    /// Leaves out the tab bar, which AppKit draws differently on the CI runner's 1x display.
+    private func assertSettingsSnapshots(
+        _ tab: KeyPath<SettingsView, some View>, testName: String = #function
+    ) throws {
+        let settings = SettingsView(controller: controller, isLoginItem: { false })
+        try assertSnapshots(
+            settings[keyPath: tab].frame(width: 520).fixedSize(horizontal: false, vertical: true),
+            testName: testName)
     }
 
     private func assertSnapshots(_ content: some View, testName: String = #function) throws {
