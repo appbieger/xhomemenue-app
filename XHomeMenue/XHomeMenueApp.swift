@@ -10,8 +10,7 @@ struct XHomeMenueApp: App {
                 .background(WindowVisibility { delegate.controller.popoverDidOpen() })
                 .background(DismissReader { delegate.shortcutPanel.dismissPopover = $0 })
         } label: {
-            // The label gives VoiceOver the app name instead of the image name.
-            Image("MenuBarIcon", label: Text("menuBar.title"))
+            MenuBarLabel { delegate.iconMenu.openSettings = $0 }
         }
         .menuBarExtraStyle(.window)
 
@@ -32,7 +31,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private lazy var setupWindow = SetupWindow(controller: controller)
     private(set) lazy var shortcutPanel = ShortcutPanel(controller: controller) { [weak self] in self?.openSetup() }
 
+    let iconMenu = IconMenu()
+
     func applicationDidFinishLaunching(_ notification: Notification) {
+        iconMenu.install { [weak self] in self?.shortcutPanel.close() }
         HotKey.shared.action = { [weak self] in self?.shortcutPanel.toggle() }
         HotKey.shared.register(controller.settings.shortcut)
         #if DEBUG
@@ -48,6 +50,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func openSetup() {
         setupWindow.show()
+    }
+}
+
+/// The menu bar icon. It exists from the start, so it hands out the action that opens the settings.
+private struct MenuBarLabel: View {
+    @Environment(\.openSettings) private var openSettings
+    let onRead: (OpenSettingsAction) -> Void
+
+    var body: some View {
+        // The label gives VoiceOver the app name instead of the image name.
+        Image("MenuBarIcon", label: Text("menuBar.title"))
+            .onAppear { onRead(openSettings) }
     }
 }
 

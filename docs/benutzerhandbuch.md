@@ -16,6 +16,10 @@ Zieh am Griff unten rechts, um die Größe des Popovers zu ändern.
 
 ![Popover mit dem Demo-Dashboard](screenshots/de-light/01-popover.png)
 
+Ein Rechtsklick auf das Symbol, oder ein Klick mit gedrückter Taste Control, öffnet ein Menü mit **Über XHome Menue**, **Auf Updates prüfen …**, **Einstellungen**, **Feedback geben** und **Beenden**. **Auf Updates prüfen …** öffnet die Seite der App im Mac App Store. Gibt es eine neue Version, findest du dort den Knopf **Aktualisieren**.
+
+![Menü des Symbols in der Menüleiste](screenshots/de-light/13-icon-menu.png)
+
 ## App einrichten
 
 Beim ersten Start öffnet sich der Einrichtungsassistent. Mit **Zurück** und **Weiter** wechselst du zwischen den Schritten. Du kannst den Assistenten jederzeit schließen und in den **Einstellungen** wieder öffnen.
@@ -50,7 +54,7 @@ Wähle oben im Popover ein Dashboard oder eine Ansicht aus. Mit den Pfeilen dane
 
 ## Einstellungen
 
-Öffne die **Einstellungen** mit dem Zahnrad oben im Popover.
+Öffne die **Einstellungen** mit dem Zahnrad oben im Popover oder per Rechtsklick auf das Symbol in der Menüleiste.
 
 Unter **Verbindung**:
 

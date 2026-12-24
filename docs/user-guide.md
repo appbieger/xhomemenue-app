@@ -16,6 +16,10 @@ Drag the handle at the bottom right to resize the popover.
 
 ![Popover with the demo dashboard](screenshots/en-light/01-popover.png)
 
+Right-click the icon, or click it while holding Control, to open a menu with **About XHome Menue**, **Check for updates…**, **Settings**, **Give feedback**, and **Quit**. **Check for updates…** opens the app's page in the Mac App Store. If there is a new version, you find the **Update** button there.
+
+![Menu of the menu bar icon](screenshots/en-light/13-icon-menu.png)
+
 ## Set up the app
 
 When you start XHome Menue for the first time, the setup assistant opens. Use **Back** and **Continue** to move between steps. You can close the assistant at any time and reopen it in **Settings**.
@@ -50,7 +54,7 @@ Choose a dashboard or view from the picker at the top of the popover. The arrow 
 
 ## Settings
 
-Open **Settings** with the gear button in the popover header.
+Open **Settings** with the gear button in the popover header, or with a right-click on the menu bar icon.
 
 Under **Connection**:
 

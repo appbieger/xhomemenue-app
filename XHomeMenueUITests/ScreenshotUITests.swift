@@ -63,6 +63,10 @@ final class ScreenshotUITests: XCTestCase {
             app.toolbars.buttons[language == "de" ? "Allgemein" : "General"].firstMatch.click()
             return app.windows.firstMatch
         }
+        capture("13-icon-menu") { app in
+            app.openIconMenu()
+            return app.iconMenu
+        }
     }
 
     /// The app needs a moment to draw the web view, see `ScreenshotMode.drawWebView`.

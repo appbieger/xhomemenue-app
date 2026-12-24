@@ -19,6 +19,7 @@ flowchart LR
 - The popover loads the selected dashboard URL and hides the header and sidebar with injected CSS. See [ADR 0003](adr/0003-hide-header-with-injected-css.md).
 - Settings load the list of dashboards through the API.
 - The global shortcut opens a panel with the same content, because no public API opens the popover. Both share one web view. See [ADR 0020](adr/0020-open-a-panel-with-the-global-shortcut.md).
+- A right-click on the icon opens a native menu. An event monitor catches the click, because `MenuBarExtra` has no right-click. See [ADR 0021](adr/0021-open-a-menu-with-a-right-click-on-the-icon.md).
 - Credentials live in the Keychain. The web session lives in the persistent `WKWebView` data store.
 
 ## Switching between internal and external address

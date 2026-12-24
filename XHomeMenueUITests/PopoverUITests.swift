@@ -86,6 +86,41 @@ final class PopoverUITests: XCTestCase {
         XCTAssertTrue(app.wait(for: .notRunning, timeout: 5))
     }
 
+    func testRightClickMenuOpensSettingsAndAbout() {
+        launchScreen("popover")
+        app.openIconMenu()
+        for title in ["About XHome Menue", "Check for updates…", "Settings", "Give feedback", "Quit"] {
+            XCTAssertTrue(app.iconMenu.menuItems[title].exists, title)
+        }
+        XCTAssertFalse(app.descendants(matching: .any)["popover.more"].firstMatch.exists)
+        // The popover was never open, so this also checks that the icon hands out the action for the settings.
+        app.iconMenu.menuItems["Settings"].click()
+        XCTAssertTrue(app.toolbars.buttons["General"].firstMatch.waitForExistence(timeout: 5))
+
+        app.openIconMenu()
+        app.iconMenu.menuItems["About XHome Menue"].click()
+        XCTAssertTrue(app.dialogs.firstMatch.waitForExistence(timeout: 5))
+    }
+
+    func testControlClickMenuClosesPopoverAndQuits() {
+        launchScreen("popover")
+        app.openPopover()
+        let popover = app.descendants(matching: .any)["popover.more"].firstMatch
+        XCTAssertTrue(popover.waitForExistence(timeout: 5))
+        XCUIElement.perform(withKeyModifiers: .control) { clickMenuBarIcon() }
+        XCTAssertTrue(app.iconMenu.waitForExistence(timeout: 5))
+        app.typeKey(.escape, modifierFlags: [])
+        XCTAssertTrue(popover.waitForNonExistence(timeout: 5))
+
+        // A normal click still opens the popover.
+        app.openPopover()
+        XCTAssertTrue(popover.waitForExistence(timeout: 5))
+
+        app.openIconMenu()
+        app.iconMenu.menuItems["Quit"].click()
+        XCTAssertTrue(app.wait(for: .notRunning, timeout: 5))
+    }
+
     private func launch(language: String) {
         app.launchArguments = ["-AppleLanguages", "(\(language))", "-isDemo", "YES"]
         app.launch()
@@ -110,6 +145,20 @@ extension XCUIApplication {
         for _ in 0..<3 {
             menuBars.statusItems.firstMatch.click()
             if dialogs.firstMatch.waitForExistence(timeout: 5) { return }
+        }
+    }
+
+    /// The menu for a right-click on the icon. By default, a menu item is identified by its action.
+    var iconMenu: XCUIElement {
+        menus.containing(.menuItem, identifier: "checkForUpdates").firstMatch
+    }
+
+    @MainActor
+    func openIconMenu() {
+        XCTAssertTrue(menuBars.statusItems.firstMatch.waitForExistence(timeout: 15))
+        for _ in 0..<3 {
+            menuBars.statusItems.firstMatch.rightClick()
+            if iconMenu.waitForExistence(timeout: 5) { return }
         }
     }
 }

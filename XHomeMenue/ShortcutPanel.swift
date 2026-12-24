@@ -16,14 +16,22 @@ final class ShortcutPanel {
     }
 
     func toggle() {
-        if panel.isVisible { return panel.orderOut(nil) }
-        // The popover of the menu bar icon, or a dialog that needs an answer first.
-        if NSApp.keyWindow is NSPanel {
-            dismissPopover?()
-            return
-        }
+        if close() { return }
         place(panel.frame.size)
         panel.makeKeyAndOrderFront(nil)
+    }
+
+    /// Closes the panel or the popover. Returns false if nothing was open.
+    @discardableResult
+    func close() -> Bool {
+        if panel.isVisible {
+            panel.orderOut(nil)
+            return true
+        }
+        // The popover of the menu bar icon, or a dialog that needs an answer first. Only the About panel is closable.
+        guard let window = NSApp.keyWindow as? NSPanel, !window.styleMask.contains(.closable) else { return false }
+        dismissPopover?()
+        return true
     }
 
     private func makePanel() -> NSPanel {
@@ -60,7 +68,7 @@ final class ShortcutPanel {
     /// Puts the panel under the menu bar icon, on the screen in use.
     private func place(_ size: CGSize) {
         guard let screen = (panel.isVisible ? panel.screen : nil) ?? NSScreen.main else { return }
-        let icon = NSApp.windows.first { $0.contentView.map(Self.hasStatusBarButton) ?? false }
+        let icon = NSApp.windows.first { $0.statusBarButton != nil }
         // Menu bar icons keep their distance to the right edge on every screen.
         let inset = icon.flatMap { icon in icon.screen.map { $0.frame.maxX - icon.frame.minX } } ?? size.width
         panel.setFrame(
@@ -71,10 +79,6 @@ final class ShortcutPanel {
         let x = max(visible.minX, min(iconX, visible.maxX - size.width))
         // The same gap to the menu bar as the popover.
         return CGRect(x: x, y: visible.maxY - 4 - size.height, width: size.width, height: size.height)
-    }
-
-    private static func hasStatusBarButton(_ view: NSView) -> Bool {
-        view is NSStatusBarButton || view.subviews.contains(where: hasStatusBarButton)
     }
 }
 

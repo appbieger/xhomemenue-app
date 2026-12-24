@@ -28,6 +28,10 @@ Version 1.1:
 - Global keyboard shortcut to open the popover (see [ADR 0020](adr/0020-open-a-panel-with-the-global-shortcut.md)).
 - Freely resizable popover.
 
+After version 1.1:
+
+- Right-click menu on the menu bar icon: about, check for updates, settings, feedback, and quit (see [ADR 0021](adr/0021-open-a-menu-with-a-right-click-on-the-icon.md)).
+
 ## Stage 3
 
 - One live value next to the menu bar icon, for example the outdoor temperature.
