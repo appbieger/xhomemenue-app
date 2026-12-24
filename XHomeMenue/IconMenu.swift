@@ -34,6 +34,8 @@ final class IconMenu: NSObject {
 
     func makeMenu() -> NSMenu {
         let menu = NSMenu()
+        // Only the screenshots set an appearance. Otherwise this is nil, and the menu follows the menu bar.
+        menu.appearance = NSApp.appearance
         menu.items = [
             item(String(localized: "menu.about"), #selector(showAbout)),
             item(String(localized: "menu.checkForUpdates"), #selector(checkForUpdates)),
