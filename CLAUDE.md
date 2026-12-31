@@ -4,6 +4,8 @@ macOS menu bar app that shows a user-selected Home Assistant dashboard in a popo
 
 This app follows the appbieger Mac app standards: https://github.com/appbieger/mac-app-kit/blob/v1/STANDARDS.md (kit version 1, see ADR 0018). Read them at the start of every session. They cover scope, language, technology, tests, screenshots, release, ADRs, and working rules. The rules below only add to them.
 
+Two principles apply to every change: keep it simple (KISS), and for logic, data, and bug fixes write the failing test first (TDD). Details: **Principles** in the standards.
+
 ## App-specific rules
 
 - Data goes only to the user's own Home Assistant.
